@@ -20,7 +20,6 @@ export function LessonView({ lesson, html, previous, next }: RenderedLesson) {
           <video controls preload="metadata" poster={lesson.cover ?? undefined} className="w-full rounded-lg">
             <source src={lesson.video} type="video/mp4" />
           </video>
-          <figcaption className="mt-2 text-muted">{lessonsChrome.video(lesson.videoByAI)}</figcaption>
         </figure>
       )}
       {/* The HTML renderLesson built at build time from his lesson in content/lessons. */}

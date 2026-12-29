@@ -108,7 +108,7 @@ export const lessonsChrome = {
   previous: 'Previous',
   next: 'Next',
   originallyPosted: (site: string, month: string) => `Originally posted on ${site} in ${month}.`,
-  video: (byAI: boolean) => (byAI ? "This video was made with AI from the lesson's code." : 'The original lesson video.'),
+  video: 'Lesson video',
 }
 
 // The /blog index, which lists the posts written on this site, then the lessons. The posts heading is the CV

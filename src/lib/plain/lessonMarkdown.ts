@@ -29,7 +29,7 @@ export const lessonMarkdown = (slug: string): string => {
       `[${lessonsChrome.allLessons}](${BLOG_PATH})`,
       lessonsChrome.noAi,
       posted(lesson),
-      ...(lesson.video ? [`[${lessonsChrome.video(lesson.videoByAI)}](${lesson.video})`] : []),
+      ...(lesson.video ? [`[${lessonsChrome.video}](${lesson.video})`] : []),
       text.trim(),
       ...neighbour(lessonsChrome.previous, all[index - 1]),
       ...neighbour(lessonsChrome.next, all[index + 1]),
