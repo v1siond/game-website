@@ -65,12 +65,11 @@ describe('siteDescription', () => {
 })
 
 describe('pageMetadata', () => {
-  it('titles the home page with his name and role and points its canonical at /', () => {
-    const metadata = pageMetadata(cv, '/')
+  it('titles the worlds as the interactive version and points their canonical at /interactive', () => {
+    const metadata = pageMetadata(cv, '/interactive')
 
-    expect(metadata.title).toBe(`${cv.fullName} | ${shortRole(cv.professionalSummary.headline)}`)
-    expect(metadata.title).toBe(siteTitle(cv))
-    expect(metadata.alternates?.canonical).toBe('/')
+    expect(metadata.title).toBe(`Interactive version | ${cv.fullName}`)
+    expect(metadata.alternates).toEqual({ canonical: '/interactive' })
     expect(metadata.metadataBase?.toString()).toBe(`${SITE_URL}/`)
     expect(metadata.authors).toEqual([{ name: cv.fullName, url: SITE_URL }])
   })
@@ -93,8 +92,8 @@ describe('pageMetadata', () => {
     }
   })
 
-  it('points crawlers at the home page and the CV in every language', () => {
-    expect(INDEXED_PATHS).toEqual(['/', '/cv', '/es/cv', '/it/cv'])
+  it('points crawlers at the worlds and the CV in every language', () => {
+    expect(INDEXED_PATHS).toEqual(['/interactive', '/cv', '/es/cv', '/it/cv'])
   })
 
   it('names the 1200x630 preview card for open graph and twitter', () => {
@@ -107,7 +106,7 @@ describe('pageMetadata', () => {
 
   it('takes its keywords only from his name and the tech stack', () => {
     const allowed = new Set([cv.fullName, ...cv.techStack.flatMap((category) => category.items)])
-    expect((pageMetadata(cv, '/').keywords as string[]).every((keyword) => allowed.has(keyword))).toBe(true)
+    expect((pageMetadata(cv, '/interactive').keywords as string[]).every((keyword) => allowed.has(keyword))).toBe(true)
   })
 })
 
@@ -164,14 +163,6 @@ const post: PostMeta = {
 const uncovered: PostMeta = { ...post, cover: undefined, coverAlt: undefined }
 
 describe('blogMetadata', () => {
-  it('heads the post list with the posts title, the site description and its canonical', () => {
-    const metadata = blogMetadata(cv)
-    expect(metadata.title).toBe(`${cv.labels.sections.posts} | ${cv.fullName}`)
-    expect(metadata.description).toBe(siteDescription(cv))
-    expect(metadata.alternates).toEqual({ canonical: '/blog' })
-    expect(metadata.openGraph).toMatchObject({ type: 'website', url: '/blog', images: [{ ...PREVIEW_IMAGE, alt: siteTitle(cv) }] })
-  })
-
   it('heads a post with its title, its description, its canonical and its cover as the preview image', () => {
     const metadata = blogMetadata(cv, post)
     expect(metadata.title).toBe(`${post.title} | ${cv.fullName}`)

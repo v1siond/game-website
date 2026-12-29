@@ -39,6 +39,7 @@ import { DARK_FANTASY, DARK_FANTASY_VARS } from './DarkFantasy/palette'
 import world from './DarkFantasy/world.module.css'
 import { slice } from '@/components/themes/shared/loops'
 import Wardrobe, { type WardrobeLook } from '@/components/worlds/Wardrobe'
+import { INTERACTIVE_PATH } from '@/lib/worlds/worldLinks'
 
 // The lines of a card or the About frame, each behind the spirit gold asterisk.
 const SPIRIT_LINES: MarkedLinesLook = {
@@ -1103,7 +1104,7 @@ export default function DarkFantasyTheme() {
       >
         <div className="max-w-6xl mx-auto flex justify-between items-center gap-2 md:gap-4">
           {/* Name - compact on mobile */}
-          <Link href="/" className="flex min-h-[44px] min-w-0 items-center gap-2 md:gap-3 group">
+          <Link href={INTERACTIVE_PATH} className="flex min-h-[44px] min-w-0 items-center gap-2 md:gap-3 group">
             <div aria-hidden="true" className="hidden sm:block">
               <SpiritWisp size={32} color={DARK_FANTASY.spiritGold} />
             </div>

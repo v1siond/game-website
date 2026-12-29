@@ -20,13 +20,13 @@ async function expectEngineerInTheCentre(page: Page) {
 }
 
 test('a fresh visitor lands on System Engineer, in the centre of the selector', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/interactive')
   await expectEngineerInTheCentre(page)
 })
 
 test('a returning visitor who last picked Martial Artist still lands on System Engineer', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('portfolio-profession', 'fighter'))
-  await page.goto('/')
+  await page.goto('/interactive')
   await expectEngineerInTheCentre(page)
 })
 
@@ -38,7 +38,7 @@ test('?profession= still forces a profession', async ({ page }) => {
 })
 
 test('arrow keys move the pick along the selector', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/interactive')
   const options = professionSwitch(page).getByRole('radio')
   await options.nth(1).focus()
   await page.keyboard.press('ArrowLeft')
@@ -49,7 +49,7 @@ test('arrow keys move the pick along the selector', async ({ page }) => {
 })
 
 test('the profession options point at no panel that is missing, and the panel is a named region', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/interactive')
   await expect(page.getByRole('region', { name: /engineer profession details/i })).toBeVisible()
   const dangling = await page.evaluate(() =>
     [...document.querySelectorAll('[aria-controls]')]

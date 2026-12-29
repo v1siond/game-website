@@ -9,13 +9,15 @@ import { worldCV } from '@/lib/cv/content'
 import { BlogProvider } from '@/components/blog/BlogProvider'
 import { WORLD_PENDING_SCRIPT } from '@/themes/worldPending'
 import { readWorldPreloads, worldPreloadScript } from '@/lib/worlds/preload'
+import { INTERACTIVE_PATH } from '@/lib/worlds/worldLinks'
+import { RememberReturn } from '@/components/RememberReturn'
 import { WorldRenderer } from './WorldRenderer'
 
 // How many posts a world's posts section links.
 const LATEST_POSTS = 3
 
 export async function generateMetadata(): Promise<Metadata> {
-  return pageMetadata(await getAllCVData('en'), '/')
+  return pageMetadata(await getAllCVData('en'), INTERACTIVE_PATH)
 }
 
 // The worlds are written in English only (see the site layout), so the site loads the English CV once
@@ -35,7 +37,8 @@ export default async function Home() {
   return (
     <CVDataProvider cv={worldCV(cv)} year={yearOf(new Date())}>
       <BlogProvider posts={posts}>
-        <ProfilePageJsonLd cv={cv} path={'/'} />
+        <ProfilePageJsonLd cv={cv} path={INTERACTIVE_PATH} />
+        <RememberReturn path={INTERACTIVE_PATH} />
         <script dangerouslySetInnerHTML={{ __html: worldPreloadScript(preloads) }} />
         <script dangerouslySetInnerHTML={{ __html: WORLD_PENDING_SCRIPT }} />
         <WorldRenderer />

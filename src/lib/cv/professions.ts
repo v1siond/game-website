@@ -12,9 +12,12 @@ export function isProfession(value: unknown): value is Profession {
   return typeof value === 'string' && (PROFESSION_ORDER as readonly string[]).includes(value)
 }
 
+/** The query parameter that names a profession in an address: `?profession=<id>`. */
+export const PROFESSION_PARAM = 'profession'
+
 // `?profession=<id>` forces a profession on load (preview capture and shared links).
 export function professionFromSearch(search: string): Profession | null {
-  const value = new URLSearchParams(search).get('profession')
+  const value = new URLSearchParams(search).get(PROFESSION_PARAM)
   return isProfession(value) ? value : null
 }
 

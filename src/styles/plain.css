@@ -1,0 +1,67 @@
+/* The plain pages: the home page, the blog index and the lessons. Their own stylesheet, with Tailwind and none of
+   the worlds' styles (src/styles/globals.css). */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Each colour is written once with light-dark(): the system setting picks it on a first visit, and data-theme
+   pins it once the theme script or the switch has run. Every text pair measures 7 to 1 or more. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fbfaf7, #121212);
+  --bar: light-dark(#ffffff, #1b1b1b);
+  --ink: light-dark(#111111, #ededed);
+  --muted: light-dark(#454545, #bdbdbd);
+  --link: light-dark(#0b4a8f, #9ecbff);
+  --line: light-dark(#cfcac0, #3d3d3d);
+  --code-bg: light-dark(#ebe9e3, #262626);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+.no-ai {
+  border-left: 4px solid currentColor;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+/* A lesson's text: the element styles the preflight strips, scoped to the lesson. */
+.lesson-body { line-height: 1.75; font-size: 1.0625rem; }
+.lesson-body > * + * { margin-top: 1.25rem; }
+.lesson-body h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; }
+.lesson-body h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; }
+.lesson-body a { text-decoration: underline; text-underline-offset: 3px; }
+.lesson-body ul { list-style: disc; padding-left: 1.5rem; }
+.lesson-body ol { list-style: decimal; padding-left: 1.5rem; }
+.lesson-body :not(pre) > code { font-family: theme("fontFamily.mono"); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 4px; background: var(--code-bg); }
+.lesson-body pre { padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+.lesson-body img { border-radius: 8px; border: 1px solid rgb(127 127 127 / 0.25); }
+.lesson-body figure figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem; }
+
+/* A step's live result: its frame, its note and its files. */
+.lesson-body .live-result { border: 1px solid rgb(127 127 127 / 0.3); border-radius: 8px; overflow: hidden; }
+.lesson-body .live-result iframe { display: block; width: 100%; margin: 0 auto; border: 0; background: #fff; resize: vertical; }
+.lesson-body .live-note { margin: 0; padding: 0.5rem 1rem; font-size: 0.875rem; color: var(--muted); border-top: 1px solid rgb(127 127 127 / 0.3); }
+.lesson-body .live-files { border-top: 1px solid rgb(127 127 127 / 0.3); }
+.lesson-body .live-file + .live-file { border-top: 1px solid rgb(127 127 127 / 0.2); }
+.lesson-body .live-file summary { cursor: pointer; padding: 0.5rem 1rem; font-family: theme("fontFamily.mono"); font-size: 0.85rem; }
+.lesson-body .live-file pre { margin: 0; border-radius: 0; max-height: 28rem; overflow: auto; }

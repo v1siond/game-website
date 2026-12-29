@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { adminCsp, securityHeaders, siteCsp } from '@/lib/securityHeaders'
+import { adminCsp, lessonFrameCsp, securityHeaders, siteCsp } from '@/lib/securityHeaders'
 
 // Each directive of a policy by name, so a test reads one directive's sources.
 const directives = (policy: string): Map<string, string[]> =>
@@ -67,7 +67,34 @@ describe('securityHeaders', () => {
   it('gives the pages the site policy, the admin its own, and leaves the API routes their own', () => {
     const rules = securityHeaders('production').filter((rule) => rule.headers.some((header) => header.key === 'Content-Security-Policy'))
 
-    expect(rules.map((rule) => rule.source)).toEqual(['/((?!admin|api/).*)', '/admin', '/admin/:path*'])
+    expect(rules.map((rule) => rule.source)).toEqual(['/((?!admin|api/).*)', '/blog/:slug/live/:path*', '/admin', '/admin/:path*'])
     expect(headerValue('production', '/admin', 'Content-Security-Policy')).toBe(adminCsp('production'))
+  })
+})
+
+// A lesson runs each step's result in a frame of its own page on this site (public/blog/<slug>/live/<step>/).
+describe('lesson result frames', () => {
+  const LIVE = '/blog/:slug/live/:path*'
+  // Next sends the header of the last rule that matches, so the frame rule has to come after the ones for every path.
+  const ruleIndex = (source: string) => securityHeaders('production').findIndex((rule) => rule.source === source)
+
+  it('lets the site frame a lesson result, and only the site', () => {
+    expect(headerValue('production', LIVE, 'X-Frame-Options')).toBe('SAMEORIGIN')
+    expect(headerValue('production', LIVE, 'Content-Security-Policy')).toBe(lessonFrameCsp('production'))
+    expect(directives(lessonFrameCsp('production')).get('frame-ancestors')).toEqual(["'self'"])
+    expect(ruleIndex(LIVE)).toBeGreaterThan(ruleIndex('/((?!admin|api/).*)'))
+  })
+
+  it('changes nothing else of the site policy for a result frame', () => {
+    const frame = directives(lessonFrameCsp('production'))
+    const site = directives(siteCsp('production'))
+    frame.delete('frame-ancestors')
+    site.delete('frame-ancestors')
+    expect(frame).toEqual(site)
+  })
+
+  it('keeps every other page unframeable', () => {
+    expect(headerValue('production', '/:path*', 'X-Frame-Options')).toBe('DENY')
+    expect(directives(siteCsp('production')).get('frame-ancestors')).toEqual(["'none'"])
   })
 })

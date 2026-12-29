@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import type { CVData } from './cv/content'
 import { CV_PATHS, locales, type CVPath } from '@/i18n/config'
 import type { PostMeta } from './blog/post'
-import { BLOG_PATH, postPath } from './blog/links'
+import { postPath } from './blog/links'
+import { INTERACTIVE_PATH } from './worlds/worldLinks'
+import { headings } from './plain/content'
 
 // What search engines, link previews and the web manifest say about the site, built from the Decap
 // content so a CV edit changes them too. Plain functions of the CV, no Next runtime.
@@ -16,9 +18,10 @@ export const SITE_ORIGIN = new URL(SITE_URL)
 // Every page the site serves is open to crawlers, with large image previews.
 const INDEXED_ROBOTS: Metadata['robots'] = { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } }
 
-/** The pages crawlers are pointed at, by path: the home page and the CV in every language. */
-export type IndexedPath = '/' | CVPath
-export const INDEXED_PATHS: readonly IndexedPath[] = ['/', ...locales.map((locale) => CV_PATHS[locale])]
+/** The pages built from the CV that crawlers are pointed at, by path: the worlds and the CV in every language. The
+ *  plain home page and the lessons list their own (src/lib/plain/pages.ts). */
+export type IndexedPath = typeof INTERACTIVE_PATH | CVPath
+export const INDEXED_PATHS: readonly IndexedPath[] = [INTERACTIVE_PATH, ...locales.map((locale) => CV_PATHS[locale])]
 
 // The CV's language versions, named on each of them so search engines show the visitor's own; a
 // visitor whose language is none of them gets the English one.
@@ -76,13 +79,13 @@ export function siteTitle(cv: SeoFacts): string {
   return `${cv.fullName} | ${shortRole(cv.professionalSummary.headline)}`
 }
 
-// Each indexed page's own title; the home page carries the site title, every CV page the CV's.
+// Each indexed page's own title; the worlds carry the plain page's name for them, every CV page the CV's.
 const pageTitle = (cv: SeoFacts, path: IndexedPath): string =>
-  path === '/' ? siteTitle(cv) : `${cv.labels.actions.cv} | ${cv.fullName}`
+  path === INTERACTIVE_PATH ? `${headings.interactive} | ${cv.fullName}` : `${cv.labels.actions.cv} | ${cv.fullName}`
 
-// The home page is English only; a CV page also names its other languages.
+// The worlds are English only; a CV page also names its other languages.
 const alternatesFor = (path: IndexedPath): Metadata['alternates'] =>
-  path === '/' ? { canonical: path } : { canonical: path, languages: CV_LANGUAGES }
+  path === INTERACTIVE_PATH ? { canonical: path } : { canonical: path, languages: CV_LANGUAGES }
 
 /** The head of one indexed page: title, description, canonical, Open Graph, Twitter and keywords. */
 export function pageMetadata(cv: SeoFacts, path: IndexedPath): Metadata {
@@ -142,9 +145,9 @@ export const jsonLdHtml = (value: unknown): string => JSON.stringify(value).repl
 
 type PreviewImage = { url: string; alt: string; width?: number; height?: number }
 
-// A post's cover is its link preview; a post without one, and the list, show the site's card.
-const previewImageOf = (cv: SeoFacts, post?: PostMeta): PreviewImage => {
-  if (!post?.cover) return { ...PREVIEW_IMAGE, alt: siteTitle(cv) }
+// A post's cover is its link preview; a post without one shows the site's card.
+const previewImageOf = (cv: SeoFacts, post: PostMeta): PreviewImage => {
+  if (!post.cover) return { ...PREVIEW_IMAGE, alt: siteTitle(cv) }
   return { url: post.cover, alt: post.coverAlt ?? post.title }
 }
 
@@ -172,18 +175,9 @@ const blogHead = (cv: SeoFacts, { path, title, description, image, openGraph, ke
 
 const postKeywords = ({ keyword, tags }: PostMeta): string[] => [...new Set([keyword, ...tags])]
 
-/** The head of /blog (no post given) or of one post: title, description, canonical, Open Graph with the
- *  post's cover, Twitter and keywords. */
-export function blogMetadata(cv: SeoFacts, post?: PostMeta): Metadata {
-  if (!post) {
-    return blogHead(cv, {
-      path: BLOG_PATH,
-      title: `${cv.labels.sections.posts} | ${cv.fullName}`,
-      description: siteDescription(cv),
-      image: previewImageOf(cv),
-      openGraph: { type: 'website' },
-    })
-  }
+/** The head of one post: title, description, canonical, Open Graph with the post's cover, Twitter and keywords.
+ *  /blog itself is a plain page with its own head (src/app/(plain)/blog/page.tsx). */
+export function blogMetadata(cv: SeoFacts, post: PostMeta): Metadata {
   return blogHead(cv, {
     path: postPath(post.slug),
     title: `${post.title} | ${cv.fullName}`,

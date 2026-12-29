@@ -30,9 +30,10 @@ const onlyIn = (mode: Mode, sources: readonly string[]): readonly string[] => (m
 const UPGRADE: Directives = { 'upgrade-insecure-requests': [] }
 
 /** The policy of every page. Each source and why:
- *  - default-src 'self': fonts (next/font serves them), the music in public/music, the manifest.
- *  - script-src 'self' 'unsafe-inline': the Next chunks and its inline flight scripts, the home page's
- *    world pending and world preload scripts, the JSON-LD; Netlify's badge script is served from the
+ *  - default-src 'self': fonts (next/font serves them), the music in public/music, the manifest, the
+ *    lessons' videos and the frames their step results run in (public/blog/<slug>/).
+ *  - script-src 'self' 'unsafe-inline': the Next chunks and its inline flight scripts, the worlds page's
+ *    world pending and world preload scripts, the plain pages' theme script, the JSON-LD; Netlify's badge script is served from the
  *    site's own origin.
  *  - style-src 'self' 'unsafe-inline': the CSS files, React style props and styled-jsx (the CV print
  *    styles), the badge's srcdoc frame.
@@ -40,7 +41,11 @@ const UPGRADE: Directives = { 'upgrade-insecure-requests': [] }
  *    CV PDF export draws.
  *  - connect-src 'self': client navigation fetches the pages' RSC payloads from the site. */
 export function siteCsp(mode: Mode): string {
-  return policy({
+  return policy(siteDirectives(mode))
+}
+
+function siteDirectives(mode: Mode): Directives {
+  return {
     'default-src': ["'self'"],
     'script-src': ["'self'", "'unsafe-inline'", ...onlyIn(mode, DEV_SCRIPT)],
     'style-src': ["'self'", "'unsafe-inline'"],
@@ -51,8 +56,18 @@ export function siteCsp(mode: Mode): string {
     'base-uri': ["'self'"],
     'frame-ancestors': ["'none'"],
     ...(mode === 'production' ? UPGRADE : {}),
-  })
+  }
 }
+
+/** The policy of a lesson's step result (public/blog/<slug>/live/<step>/), which the lesson page runs in a frame:
+ *  the site policy, framed by the site's own pages only. The lesson's video is a file of the site, which
+ *  default-src 'self' already lets the page play. */
+export function lessonFrameCsp(mode: Mode): string {
+  return policy({ ...siteDirectives(mode), 'frame-ancestors': ["'self'"] })
+}
+
+// A step result's frame is the one page of the site another page of it may frame.
+const LESSON_FRAME_SOURCE = '/blog/:slug/live/:path*'
 
 // The two inline scripts of public/admin/index.html, by hash (the test recomputes them from the file).
 const ADMIN_INLINE_SCRIPTS = [
@@ -95,6 +110,7 @@ export function securityHeaders(mode: Mode): HeaderRule[] {
       ],
     },
     { source: '/((?!admin|api/).*)', headers: csp(siteCsp(mode)) },
+    { source: LESSON_FRAME_SOURCE, headers: [...csp(lessonFrameCsp(mode)), { key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
     { source: '/admin', headers: csp(adminCsp(mode)) },
     { source: '/admin/:path*', headers: csp(adminCsp(mode)) },
   ]

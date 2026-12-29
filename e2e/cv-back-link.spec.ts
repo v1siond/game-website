@@ -24,10 +24,10 @@ async function settledAfterHydration(locator: Locator) {
 const setLocaleCookie = (context: BrowserContext, baseURL: string | undefined, value: string) =>
   context.addCookies([{ name: 'locale', value, url: baseURL! }])
 
-test('from the home page to the CV and back, in the same world and profession', async ({ page }) => {
+test('from the worlds to the CV and back, in the same world and profession', async ({ page }) => {
   // Era Postcards, the default world, has no profession selector; Adventure Paths keeps the shared one. It is
   // stored once, not on every load, so the way back has to find it on its own.
-  await page.goto('/')
+  await page.goto('/interactive')
   await page.evaluate(() => localStorage.setItem('portfolio-theme', 'adventure-paths'))
   await page.reload()
   await professionOption(page, /musician/i).click()
@@ -37,13 +37,15 @@ test('from the home page to the CV and back, in the same world and profession', 
   await expect(page).toHaveURL(/\/cv$/)
   await expect(page.locator('#cv-content')).toBeVisible()
 
+  // The way back points at the worlds once the page has read where the visit came from.
+  await expect(backLink(page)).toHaveAttribute('href', '/interactive')
   await backLink(page).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/interactive$/)
   await expect(professionOption(page, /musician/i)).toHaveAttribute('aria-checked', 'true')
 })
 
 test('from the Medieval world to the CV and back, still in the Medieval world', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/interactive')
   await expect(medievalOnly(page)).toHaveCount(0)
   await page.evaluate(() => localStorage.setItem('portfolio-theme', 'medieval-fantasy'))
   await page.reload()
@@ -53,8 +55,10 @@ test('from the Medieval world to the CV and back, still in the Medieval world', 
   await expect(page).toHaveURL(/\/cv$/)
   await expect(page.locator('#cv-content')).toBeVisible()
 
+  // The way back points at the worlds once the page has read where the visit came from.
+  await expect(backLink(page)).toHaveAttribute('href', '/interactive')
   await backLink(page).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/interactive$/)
   await expect(medievalOnly(page)).toBeVisible()
 })
 

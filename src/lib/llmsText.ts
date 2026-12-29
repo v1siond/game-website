@@ -1,13 +1,25 @@
 import { CV_PATHS, locales } from '@/i18n/config'
 import type { CVData } from './cv/content'
-import { absoluteUrl, siteDescription } from './seo'
+import { absoluteUrl } from './seo'
 import type { PostMeta } from './blog/post'
 import { postPath } from './blog/links'
+import { headings, interactive, openSource, person, profiles } from './plain/content'
+import { inline } from './plain/markdown'
+import { pages, type Page } from './plain/pages'
 
-type LlmsFacts = Pick<CVData, 'fullName' | 'professionalSummary' | 'contact' | 'techStack' | 'services' | 'labels'>
+type LlmsFacts = Pick<CVData, 'services' | 'labels'>
 
-// /llms.txt in the llmstxt.org shape: one H1, a summary blockquote, then H2 sections of Markdown lists,
-// built from the CV content so an edit at /admin changes it too.
+// /llms.txt in the llmstxt.org shape: one H1, a summary blockquote, then H2 sections of Markdown lists. The
+// summary, the pages and the lessons come from the plain home page's content; the CV, the services and the posts
+// from the Decap content, so an edit at /admin changes them too.
+
+const pageEntries = (list: Page[]): string[] =>
+  list.flatMap((page) => [
+    `- [${page.title}](${absoluteUrl(page.path)}): ${page.description}`,
+    `- [${page.title}, as markdown](${absoluteUrl(page.markdownPath)}): The same page in plain markdown.`,
+  ])
+
+const interactiveEntry = (): string => `- [${headings.interactive}](${absoluteUrl(interactive.link.url)}): ${inline(interactive.sentence())}`
 
 const cvLinks = ({ labels }: LlmsFacts): string[] =>
   locales.map((locale) => `- [${labels.actions.cv} (${labels.languages[locale]})](${absoluteUrl(CV_PATHS[locale])})`)
@@ -20,15 +32,26 @@ const postSection = ({ labels }: LlmsFacts, posts: readonly PostMeta[]): string[
   return [`## ${labels.sections.posts}`, '', ...posts.map((post) => `- [${post.title}](${absoluteUrl(postPath(post.slug))}): ${post.description}`), '']
 }
 
-/** The text AI crawlers read at /llms.txt: who he is, where his CV is in each language, what he offers,
- *  and the posts it is given. */
+/** The text AI crawlers read at /llms.txt: who he is, the home page, the blog and every lesson with their markdown
+ *  copies, the interactive version, his CV in each language, what he offers, the posts it is given, his profiles
+ *  and his open source work. */
 export function llmsText(cv: LlmsFacts, posts: readonly PostMeta[]): string {
+  const all = pages()
   return [
-    `# ${cv.fullName}`,
+    `# ${person.name}`,
     '',
-    `> ${siteDescription(cv)}`,
+    `> ${person.headline}. ${person.tagline}`,
     '',
-    cv.professionalSummary.bio,
+    person.about.join(' '),
+    '',
+    '## Pages',
+    '',
+    ...pageEntries(all.filter((page) => page.kind === 'page')),
+    interactiveEntry(),
+    '',
+    `## ${headings.lessons}`,
+    '',
+    ...pageEntries(all.filter((page) => page.kind === 'lesson')),
     '',
     `## ${cv.labels.actions.cv}`,
     '',
@@ -39,5 +62,13 @@ export function llmsText(cv: LlmsFacts, posts: readonly PostMeta[]): string {
     ...serviceLines(cv),
     '',
     ...postSection(cv, posts),
+    '## Profiles',
+    '',
+    ...[profiles.linkedin, profiles.github].map((entry) => `- [${entry.label}](${entry.url})`),
+    '',
+    `## ${headings.openSource}`,
+    '',
+    ...openSource.map((sentence) => `- ${inline(sentence)}`),
+    '',
   ].join('\n')
 }

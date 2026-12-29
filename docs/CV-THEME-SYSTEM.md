@@ -1,14 +1,17 @@
 # CV theme system
 
-The site shows Alexander's CV inside one of 17 game styled worlds, or as a plain page at `/cv`. Every world
+The site's home page is the plain page (`docs/PLAIN-SITE.md`). The worlds are at `/interactive`, where the site
+shows Alexander's CV inside one of 17 game styled worlds; the CV is also a plain page at `/cv`. Every world
 reads the same CV content (Decap files in `content/cv/`) and the same shared scroll, hero and text pieces; a
 world only adds its own look: its palette, its art and its scenes. The default world is Era Postcards.
 
 ## How a visitor gets a world
 
-- The homepage renders the world picked in the worlds menu, remembered in localStorage under
+- `/interactive` renders the world picked in the worlds menu, remembered in localStorage under
   `portfolio-theme`. With nothing stored, the default `era-postcards` opens (`DEFAULT_THEME_ID` in
-  `src/themes/themes.ts`). `?capture=<id>` forces a world for the preview screenshot script.
+  `src/themes/themes.ts`). `?capture=<id>` forces a world for the preview screenshot script. An old link to
+  `/` with `?capture=` or `?profession=` is sent on to `/interactive` with its query
+  (`src/lib/worlds/worldLinks.ts`).
 - The server always renders the default world, in full: its hero, sections and every CV string are in the
   HTML a fresh visitor and every crawler get, and the hub's picture (the hero stage) shows its first frame
   through CSS. Only its scroll engine starts on the client, in a layout effect, so the first paint already
@@ -35,7 +38,7 @@ Artistic.
 
 ## The worlds launcher and its hint
 
-- `WorldsLauncher` (`src/components/worlds/`) sits top right on the homepage and the blog, and names
+- `WorldsLauncher` (`src/components/worlds/`) sits top right on `/interactive` and the posts, and names
   itself with the count from the registry: "17 worlds" (stacked "17" over "worlds" under 640 px, so it
   clears a world's own top bar; Dark Fantasy keeps 64 px and 144 px free for it). It opens `WorldsModal`.
   The CV pages (`/cv`, `/es/cv`, `/it/cv`) mount neither: their layouts pass `worldsPicker={false}` to
@@ -233,12 +236,13 @@ medal in Art Deco.
 The posts are Markdown files in `content/blog/<slug>.md`, written in Decap (collection `blog`, a JSON front
 matter block and the body) with their images in `public/blog/<slug>/`. `src/lib/blog/posts.ts` is the one
 loader: `listPosts`, `getPost` and `latestPosts` read the folder, newest first, and show drafts only when
-`NODE_ENV` is `development`. The pages are `/blog` and `/blog/<slug>` in `src/app/(blog)/`, built
+`NODE_ENV` is `development`. A post's page is `/blog/<slug>` in `src/app/(blog)/`, built
 statically, the body rendered to HTML at build time by `src/lib/blog/markdown.ts` (raw HTML in a post is
 dropped) and styled by `src/styles/blog.css`. Any other `/blog/<slug>` shows the blog's own 404
-(`src/app/(blog)/not-found.tsx`).
+(`src/app/(blog)/not-found.tsx`). `/blog` itself is a plain page that lists the posts and then the lessons
+(`docs/PLAIN-SITE.md`).
 
-The home page reads the newest 3 posts and hands them to `BlogProvider` (`src/components/blog/`). A world
+The worlds page reads the newest 3 posts and hands them to `BlogProvider` (`src/components/blog/`). A world
 reads them with `usePosts()` and turns them into links with `postLinks` (`src/lib/blog/links.ts`), which
 returns null when there is no post. `PostsGate` (`src/components/cv/PostsGate.tsx`) uses the same rule, so a
 world wraps its posts section in it and the section disappears with 0 posts; a world never counts posts

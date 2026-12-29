@@ -3,6 +3,8 @@
 This repo is the CV site: the portfolio, the world themes, and the links out to the personal
 projects. Only the design docs for THAT live here.
 
+- [`PLAIN-SITE.md`](PLAIN-SITE.md): the plain home page, the blog index and the lessons, their markdown
+  copies, llms.txt, and how the worlds moved to `/interactive`.
 - [`CV-THEME-SYSTEM.md`](CV-THEME-SYSTEM.md): the 17 worlds, where the CV content comes from (Decap files
   in `content/cv/`), the three professions, the shared scroll and hero kit, the palette rule, the world
   rules, and how to add a new world.

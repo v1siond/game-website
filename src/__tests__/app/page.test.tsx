@@ -1,5 +1,5 @@
 import { screen, waitFor } from '@testing-library/react'
-import { WorldRenderer } from '@/app/(site)/WorldRenderer'
+import { WorldRenderer } from '@/app/(site)/interactive/WorldRenderer'
 import { render } from '../helpers/test-utils'
 
 // Mock the heavy themed layouts: we only care that the right *world* renders.

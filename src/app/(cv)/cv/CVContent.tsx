@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { BackToSiteLink } from '@/components/cv/BackToSiteLink'
 import { LanguageSwitcher } from '@/components/cv/LanguageSwitcher'
 import { DownloadPdfButton } from '@/components/cv/DownloadPdfButton'
 import { jobSpanCompact, shownUrl } from '@/lib/cv/sectionText'
@@ -30,20 +30,17 @@ export function CVContent({ cv, locale }: Readonly<{ cv: CVData; locale: Locale 
   return (
     <>
       {/* Toolbar - hidden in print, pinned to the top at every width. Leaving the CV on the left, the CV's own
-          controls together on the right. A client side link keeps the world and the profession picked before
-          opening the CV. */}
+          controls together on the right. The way back returns to the home page or the worlds, whichever the
+          visit came from, and keeps the world and the profession picked before opening the CV. */}
       <nav
         aria-label={labels.navigation.primaryNavigation}
         className="sticky top-0 z-40 border-b border-gray-200 bg-white [--focus-ring:#2563eb] print:hidden"
       >
         <div className="max-w-[850px] mx-auto py-3 px-4 sm:px-8 flex flex-wrap justify-between items-center gap-x-4 gap-y-2">
-          <Link
-            href="/"
-            className="flex min-h-11 items-center gap-2 text-sm text-gray-700 rounded px-1 py-1 hover:text-black hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          >
+          <BackToSiteLink className="flex min-h-11 items-center gap-2 text-sm text-gray-700 rounded px-1 py-1 hover:text-black hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
             <span aria-hidden="true">&larr;</span>
             {cvPage.backToSite}
-          </Link>
+          </BackToSiteLink>
           <div className="flex flex-wrap items-center gap-4">
             <LanguageSwitcher locale={locale} />
             <DownloadPdfButton contentId={CV_CONTENT_ID} />

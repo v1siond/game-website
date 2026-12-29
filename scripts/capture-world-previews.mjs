@@ -101,7 +101,7 @@ async function toWebp(encoder, png, { maxWidth, maxHeight = Infinity, quality })
 async function openHero(browser, id, contextOptions) {
   const context = await browser.newContext({ ...contextOptions, deviceScaleFactor: 1 })
   const page = await context.newPage()
-  await page.goto(`${BASE}/?capture=${id}`, { waitUntil: 'load' })
+  await page.goto(`${BASE}/interactive?capture=${id}`, { waitUntil: 'load' })
   await page.addStyleTag({ content: HIDE_CHROME })
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-world-pending'))
   await page.waitForTimeout(SETTLE_MS)

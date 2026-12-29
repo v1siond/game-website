@@ -40,7 +40,7 @@ const muayThaiRegion = (page: Page) => page.getByRole('region', { name: /muay th
 
 async function openNeonCyber(page: Page) {
   await page.addInitScript((id) => localStorage.setItem('portfolio-theme', id), WORLD_ID)
-  await page.goto('/')
+  await page.goto('/interactive')
 }
 
 async function expectInFirstScreen(page: Page, locator: Locator) {
@@ -130,8 +130,9 @@ test('from Neon Cyber to the CV and back, still in Neon Cyber on the same profes
   await professionOption(page, /martial artist/i).click()
   await page.locator('a[href="/cv"]').first().click()
   await expect(page).toHaveURL(/\/cv$/)
+  await expect(page.getByRole('link', { name: 'Back to the site' })).toHaveAttribute('href', '/interactive')
   await page.getByRole('link', { name: 'Back to the site' }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/interactive$/)
   await expect(professionOption(page, /martial artist/i)).toHaveAttribute('aria-checked', 'true')
   await expect(muayThaiRegion(page)).toBeVisible()
 })

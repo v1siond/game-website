@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { ENGINE_URL } from '../src/lib/engineLink'
 
-test('the home page opens a world and links to the CV', async ({ page }) => {
-  await page.goto('/')
+test('the interactive worlds open a world and link to the CV', async ({ page }) => {
+  await page.goto('/interactive')
   await expect(page.locator('a[href="/cv"]').first()).toBeVisible()
 })
 

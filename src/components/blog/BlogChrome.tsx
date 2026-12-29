@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Labels } from '@/lib/cv/labels'
 import { BLOG_PATH } from '@/lib/blog/links'
 
-// The plain frame of /blog and its posts, the look of /cv: a white toolbar pinned to the top with the
+// The plain frame of a post, the look of /cv: a white toolbar pinned to the top with the
 // way back, and the same links again where a page ends. The toolbar's right padding keeps its links
 // clear of the fixed Worlds button in the top right corner, as on /cv.
 
