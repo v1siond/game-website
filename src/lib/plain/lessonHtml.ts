@@ -18,10 +18,10 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 // A lesson step's result runs live in a sandboxed frame, isolated from the site's styles, with the files he wrote
-// for that step underneath, the way a pen shows them. The frame's height is the one inline style: each result has
-// its own.
+// for that step underneath, the way a pen shows them. Each result has its own size, so the frame carries it as CSS
+// variables that plain.css reads.
 const liveFigure = (shiki: Highlighter, result: LiveResult) => {
-  const frameStyle = `height:${result.height}px${result.width ? `;max-width:${result.width}px` : ''}`
+  const frameStyle = `--frame-height:${result.height}px${result.width ? `;--frame-width:${result.width}px` : ''}`
   const files = result.files
     .map((file) => `<details class="live-file"><summary>${escapeHtml(file.name)}</summary>${shiki.codeToHtml(file.code, { lang: languageOf(file.lang), theme: CODE_THEME })}</details>`)
     .join('')

@@ -59,7 +59,7 @@
 
 /* A step's live result: its frame, its note and its files. */
 .lesson-body .live-result { border: 1px solid rgb(127 127 127 / 0.3); border-radius: 8px; overflow: hidden; }
-.lesson-body .live-result iframe { display: block; width: 100%; margin: 0 auto; border: 0; background: #fff; resize: vertical; }
+.lesson-body .live-result iframe { display: block; width: 100%; height: var(--frame-height); max-width: var(--frame-width, none); margin: 0 auto; border: 0; background: #fff; resize: vertical; }
 .lesson-body .live-note { margin: 0; padding: 0.5rem 1rem; font-size: 0.875rem; color: var(--muted); border-top: 1px solid rgb(127 127 127 / 0.3); }
 .lesson-body .live-files { border-top: 1px solid rgb(127 127 127 / 0.3); }
 .lesson-body .live-file + .live-file { border-top: 1px solid rgb(127 127 127 / 0.2); }
