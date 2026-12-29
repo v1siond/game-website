@@ -1,0 +1,18 @@
+.pixel-adam {
+  animation: fall .5s forwards;
+  animation-delay: 3s;
+  left: $pixel-size;
+  position: absolute;
+  top: -60rem;
+  height: $pixel-size*length(map-get($pixel-character, adam)) + 2.5rem;
+  width: $pixel-size*length(map-get($pixel-character, adam));
+  &:after {
+    animation: salute 6s infinite alternate;
+    animation-delay: 3s;
+    content: "";
+    height: $pixel-size;
+    position: absolute;
+    width: $pixel-size;
+    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);
+  }
+}

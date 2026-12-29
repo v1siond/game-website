@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "build-a-2d-animation-using-only-css",
+    "title": "Build a 2D Animation Using Only CSS",
+    "originalSite": "DailyDrip",
+    "originalDate": "2017-11-27",
+    "teaser": "Building a simple 2D animation using only css",
+    "video": "/blog/build-a-2d-animation-using-only-css/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "build-a-simple-2d-hot-air-balloon-animation-using-only-css",
+    "title": "Build a simple 2D Hot Air Balloon animation using only CSS",
+    "originalSite": "DailyDrip",
+    "originalDate": "2017-11-28",
+    "teaser": "Learn the concepts behind 2D drawing and animation using only CSS by building a simple 2D Hot Air Balloon animation",
+    "video": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "build-a-3d-animation-using-only-css",
+    "title": "Build a 3D animation using only CSS",
+    "originalSite": "DailyDrip",
+    "originalDate": "2017-11-29",
+    "teaser": "Learn the concepts behind 3D drawing and animation using only CSS by building a 3D animation of coins falling to the floor",
+    "video": "/blog/build-a-3d-animation-using-only-css/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "build-a-3d-mobile-using-only-css",
+    "title": "Build a 3D Mobile using only CSS",
+    "originalSite": "DailyDrip",
+    "originalDate": "2017-11-29",
+    "teaser": "Building a 3D Smartphone using only CSS",
+    "video": "/blog/build-a-3d-mobile-using-only-css/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "animation-sub-properties-and-their-effects",
+    "title": "Animation Sub-properties and Their Effects",
+    "originalSite": "DailyDrip",
+    "originalDate": "2017-11-30",
+    "teaser": "Learn how animation sub-properties affect your animation by applying different values of each one to a simple 2d animation.",
+    "video": "/blog/animation-sub-properties-and-their-effects/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "designing-an-email-template",
+    "title": "Designing an Email Template",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-01-24",
+    "teaser": "An overview of the best practices when designing email templates.",
+    "video": "/blog/designing-an-email-template/video.mp4",
+    "videoByAI": true,
+    "cover": "/blog/designing-an-email-template/007.1_Designing_an_Email_Template_Screenshot.png"
+  },
+  {
+    "slug": "building-a-responsive-email",
+    "title": "Building a Responsive Email",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-01-25",
+    "teaser": "Build an email template while doing an overview of the best practices for developing emails",
+    "video": "/blog/building-a-responsive-email/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "building-a-responsive-email-using-fluid-technique-part-i",
+    "title": "Building a Responsive Email using Fluid Technique Part I",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-02-06",
+    "teaser": "Build an email template using fluid technique while reviewing best practices.",
+    "video": "/blog/building-a-responsive-email-using-fluid-technique-part-i/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "building-a-responsive-email-using-fluid-technique-part-ii",
+    "title": "Building a Responsive Email Using Fluid Technique Part II",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-02-06",
+    "teaser": "Build an email template using the fluid technique while reviewing  the best practices for developing emails.",
+    "video": "/blog/building-a-responsive-email-using-fluid-technique-part-ii/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "testing-tools-utilities-and-tricks",
+    "title": "Testing, tools, utilities and tricks",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-02-07",
+    "teaser": "Overview of some of the best tools for email development and how to apply some effects.",
+    "video": "/blog/testing-tools-utilities-and-tricks/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "introduction-to-sass-part-one",
+    "title": "Introduction to Sass Part One",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-06-13",
+    "teaser": "A brief overview and practical intro to Sass.",
+    "video": "/blog/introduction-to-sass-part-one/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "introduction-to-sass-part-2",
+    "title": "Introduction to Sass Part 2",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-06-14",
+    "teaser": "Refactor our Sass project with Variables and Mixins.",
+    "video": "/blog/introduction-to-sass-part-2/video.mp4",
+    "videoByAI": true,
+    "cover": null
+  },
+  {
+    "slug": "complex-mixins-in-sass-part-i",
+    "title": "Complex mixins in Sass",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-06-21",
+    "teaser": "Learn how mixins, loops and conditionals work in Sass and how they can automate your style workflow.",
+    "video": "/blog/complex-mixins-in-sass-part-i/video.mp4",
+    "videoByAI": true,
+    "cover": "/blog/complex-mixins-in-sass-part-i/008.3_Complex_Mixins_in_Sass_part_I_Screenshot.png"
+  },
+  {
+    "slug": "complex-mixins-in-sass-part-ii",
+    "title": "Complex mixins in Sass Part II",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-06-25",
+    "teaser": "Learn how mixins, loops and conditionals work in Sass and how they can automate your style workflow.",
+    "video": "/blog/complex-mixins-in-sass-part-ii/video.mp4",
+    "videoByAI": true,
+    "cover": "/blog/complex-mixins-in-sass-part-ii/008.4_Mixins_Part_2_Screenshot.png"
+  },
+  {
+    "slug": "build-your-own-8-bit-character-using-sass-part-i",
+    "title": "Build your own 8-bit character using Sass Part I",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-06-26",
+    "teaser": "Functions in Sass Outline: functions, directives, loops, conditionals, sass methods.",
+    "video": "/blog/build-your-own-8-bit-character-using-sass-part-i/video.mp4",
+    "videoByAI": true,
+    "cover": "/blog/build-your-own-8-bit-character-using-sass-part-i/008.5_Pixel_Part_1_Screenshot.png"
+  },
+  {
+    "slug": "build-your-own-8-bit-character-using-sass-part-ii",
+    "title": "Build your own 8-bit character using Sass part II",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-06-27",
+    "teaser": "Styling the character using Sass.",
+    "video": "/blog/build-your-own-8-bit-character-using-sass-part-ii/video.mp4",
+    "videoByAI": true,
+    "cover": "/blog/build-your-own-8-bit-character-using-sass-part-ii/009.1_Pixel_Part_II_Screenshot.png"
+  },
+  {
+    "slug": "build-your-own-8-bit-character-using-sass-part-iii",
+    "title": "Build your own 8-bit character using Sass part III",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-07-04",
+    "teaser": "Animating the character",
+    "video": "/blog/build-your-own-8-bit-character-using-sass-part-iii/video.mp4",
+    "videoByAI": true,
+    "cover": "/blog/build-your-own-8-bit-character-using-sass-part-iii/009.2_Pixel_Part_III_Screenshot.png"
+  },
+  {
+    "slug": "build-your-own-8-bit-character-using-sass-part-iv",
+    "title": "Build your own 8-bit character using Sass part IV",
+    "originalSite": "DailyDrip",
+    "originalDate": "2018-07-09",
+    "teaser": "Automating character animation.",
+    "video": "/blog/build-your-own-8-bit-character-using-sass-part-iv/Second_week_final_day__team_DD_salute.mp4",
+    "videoByAI": false,
+    "cover": "/blog/build-your-own-8-bit-character-using-sass-part-iv/Screenshot.png"
+  }
+]

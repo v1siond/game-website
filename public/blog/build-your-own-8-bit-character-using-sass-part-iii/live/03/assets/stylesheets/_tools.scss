@@ -1,0 +1,32 @@
+// --assets/_tools.scss/
+
+@mixin flexbox($position, $variation: center) {
+  @if map_has_key($flex_variations, $variation) {
+    display: flex;
+    flex-wrap: wrap;
+    @if $position == "h" {
+      justify-content: unquote($variation);
+    } @else if $position == "v" {
+      align-content: unquote($variation);
+      align-items: unquote($variation);
+    } @else if $position == "t" {
+      justify-content: unquote($variation);
+      align-content: unquote($variation);
+      align-items: unquote($variation);
+    }
+  }
+}
+
+@keyframes salute {
+  0%,
+  45% {
+    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);
+  }
+  50%,
+  100% {
+    box-shadow: build_character(
+      map-get($pixel-character, adamsalute),
+      $pixel-size
+    );
+  }
+}

@@ -1,0 +1,97 @@
+  .coin-animated {
+    bottom: 0;
+    height: 5rem;
+    left: 0;
+    margin: auto;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(-110deg);
+    width: 5rem;
+  }
+  .coin-animated > .back,
+  .coin-animated > .back_b,
+  .coin-animated > .front,
+  .coin-animated > .front_b {
+    background: #e79119;
+    border-radius: 50%;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+  .coin-animated > .back {
+    transform: rotateY(180deg) translateZ(0.6rem);
+    z-index: 1;
+  }
+  .coin-animated > .front {
+    z-index: 2;
+  }
+  .coin-animated > .back:before,
+  .coin-animated > .back:after,
+  .coin-animated > .front:before,
+  .coin-animated > .front:after {
+    box-sizing: border-box;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+  .coin-animated > .back:before,
+  .coin-animated > .front:before {
+    border: 0.6rem solid #FBB041;
+    border-radius: 50%;
+    content: '';
+  }
+  .coin-animated > .back:after,
+  .coin-animated > .front:after {
+    align-content: center;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: white;
+    font-family: Helvetica;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+  }
+  .coin-animated > .back:after {
+    content: "100";
+  }
+  .coin-animated > .front:after {
+    content: "DD";
+  }
+  .coin-animated > .back_b {
+    transform: translateZ(-0.55rem);
+  }
+  .coin-animated > .front_b {
+    transform: translateZ(-0.05rem);
+  }
+  .coin-animated:before {
+    background: #e79119;
+    content: '';
+    height: 100%;
+    left: 50%;
+    margin-left: -.25rem;
+    position: absolute;
+    top: 0;
+    transform: rotateY(-90deg);
+    transform-origin: 100% 50%;
+    width: .6rem;
+  }
+
+  .coin-animated:after {
+    background: #E79119;
+    content: '';
+    height: .55rem;
+    left: 2.5%;
+    position: absolute;
+    top: 50%;
+    transform: rotateX(90deg) translateY(-.35rem);
+    transform-origin: 50% 50%;
+    width: 95%;
+  }

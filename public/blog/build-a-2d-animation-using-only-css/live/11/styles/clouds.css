@@ -1,0 +1,50 @@
+.cloud-draw {
+  animation: wind_horizontal 10s alternate infinite;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+}
+.cloud-draw:before, .cloud-draw:after {
+  background: linear-gradient(to top, #EFEBE5 5%, white 100%);
+  border-radius: 50%;
+  content: '';
+  height: 100%;
+  position: absolute;
+  top: 50%;
+}
+.cloud-draw:before {
+  width: 75%;
+  left: -20%;
+}
+.cloud-draw:after {
+  width: 100%;
+  right: -20%;
+}
+.cloud-draw.-big {
+  height: 6rem;
+  top: 5%;
+  width: 15rem;
+}
+.cloud-draw.-mid {
+  height: 4.5rem;
+  top: 70%;
+  width: 11rem;
+}
+.cloud-draw.-small {
+  height: 3rem;
+  top: 45%;
+  width: 5rem;
+}
+@keyframes wind_horizontal {
+  0% {
+    left: 105%;
+    opacity: 1;
+  }
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    left: -100%;
+  }
+}

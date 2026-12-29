@@ -1,0 +1,9 @@
+.pixel-adam {
+  &:after {
+    content: "";
+    height: $pixel-size;
+    position: absolute;
+    width: $pixel-size;
+    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);
+  }
+}

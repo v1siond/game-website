@@ -1,0 +1,35 @@
+.default-button {
+  background-color: $wild_sand;
+  border-radius: .5rem;
+  color: darkgray;
+  cursor: pointer;
+  font-family: $default-font;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0 .5rem;
+  width: 15rem;
+  padding: .5rem;
+  text-align: center;
+  text-shadow: $text-shadow;
+  transition: $default-transition;
+  &:hover {
+    background: gray;
+    color: white;
+  }
+  &.-main,
+  &.-danger {
+    color: white;
+  }
+  &.-main {
+    background-color: $tarawera;
+    &:hover {
+      background-color: lighten($tarawera, 5%);
+    }
+  }
+  &.-danger {
+    background-color: $milano_red;
+    &:hover {
+      background-color: darken($milano_red, 5%);
+    }
+  }
+}

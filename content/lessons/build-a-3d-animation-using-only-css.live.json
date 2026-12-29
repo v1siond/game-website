@@ -1,0 +1,267 @@
+{
+ "02": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/02/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "05": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/05/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    z-index: 1;\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "06": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/06/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    z-index: 1;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    content: \"100\";\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "07": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/07/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "08": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/08/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    transform: rotateY(-110deg);\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "09": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/09/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    transform: rotateY(-110deg);\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    transform: translateZ(0.6rem);\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "10": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/10/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    transform: rotateY(-110deg);\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    transform: rotateY(180deg) translateZ(0.6rem);\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "11": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/11/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    transform: rotateY(-110deg);\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    transform: rotateY(180deg) translateZ(0.6rem);\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n  .coin-animated > .back_b {\n    transform: translateZ(-0.55rem);\n  }\n  .coin-animated > .front_b {\n    transform: translateZ(-0.05rem);\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "12": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/12/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    transform: rotateY(-110deg);\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    transform: rotateY(180deg) translateZ(0.6rem);\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n  .coin-animated > .back_b {\n    transform: translateZ(-0.55rem);\n  }\n  .coin-animated > .front_b {\n    transform: translateZ(-0.05rem);\n  }\n  .coin-animated:before {\n    background: #e79119;\n    content: '';\n    height: 100%;\n    left: 50%;\n    margin-left: -.25rem;\n    position: absolute;\n    top: 0;\n    transform: rotateY(-90deg);\n    transform-origin: 100% 50%;\n    width: .6rem;\n  }\n\n  .coin-animated:after {\n    background: #E79119;\n    content: '';\n    height: .55rem;\n    left: 2.5%;\n    position: absolute;\n    top: 50%;\n    transform: rotateX(90deg) translateY(-.35rem);\n    transform-origin: 50% 50%;\n    width: 95%;\n  }\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "13": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/13/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-single-animation.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    bottom: 0;\n    height: 5rem;\n    left: 0;\n    margin: auto;\n    position: absolute;\n    right: 0;\n    top: 0;\n    transform-style: preserve-3d;\n    transform: rotateY(-110deg);\n    width: 5rem;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    transform: rotateY(180deg) translateZ(0.6rem);\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n  .coin-animated > .back_b {\n    transform: translateZ(-0.55rem);\n  }\n  .coin-animated > .front_b {\n    transform: translateZ(-0.05rem);\n  }\n  .coin-animated:before {\n    background: #e79119;\n    content: '';\n    height: 100%;\n    left: 50%;\n    margin-left: -.25rem;\n    position: absolute;\n    top: 0;\n    transform: rotateY(-90deg);\n    transform-origin: 100% 50%;\n    width: .6rem;\n  }\n\n  .coin-animated:after {\n    background: #E79119;\n    content: '';\n    height: .55rem;\n    left: 2.5%;\n    position: absolute;\n    top: 50%;\n    transform: rotateX(90deg) translateY(-.35rem);\n    transform-origin: 50% 50%;\n    width: 95%;\n  }\n@keyframes coin {\n  0% {\n    top: -10%;\n    transform: rotateY(0);\n  }\n  30% {\n    top: 90%;\n    transform: rotateY(360deg);\n  }\n  37.5% {\n    top: 65%;\n    transform: rotateX(65deg) rotateY(30deg);\n  }\n  45% {\n    top: 90%;\n    transform: rotateX(120deg) rotateY(30deg);\n  }\n  52.5% {\n    top: 80%;\n    transform: rotateX(180deg) rotateY(30deg);\n  }\n  60% {\n    top: 90%;\n    transform: rotateX(65deg) rotateY(-40deg);\n  }\n  62.5% {\n    transform: rotateX(65deg) rotateY(40deg);\n  }\n  65% {\n    transform: rotateX(65deg) rotateY(-20deg);\n  }\n  66.25% {\n    transform: rotateX(65deg) rotateY(20deg);\n  }\n  67.5%, 100% {\n    top: 90%;\n    transform: rotateX(65deg);\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The lesson does not show the line that starts the coin animation, so this result adds \"animation: coin 5s linear infinite;\".",
+  "height": 640
+ },
+ "14": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/14/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n<div class=\"coin-animated\">\n    <span class=\"back\"></span>\n    <span class=\"back_b\"></span>\n    <span class=\"front\"></span>\n    <span class=\"front_b\"></span>\n  </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    height: 5rem;\n    margin: -3rem auto;\n    position: absolute;\n    transform-style: preserve-3d;\n    width: 5rem;\n  }\n  .coin-animated:nth-child(1) {\n    animation: coin 5s linear infinite;\n    left: 75%;\n  }\n  .coin-animated:nth-child(2) {\n    animation: coin 10s linear infinite;\n    left: 50%;\n  }\n  .coin-animated:nth-child(3) {\n    animation: coin 7.5s linear infinite;\n    left: 32.5%;\n  }\n  .coin-animated:nth-child(4) {\n    animation: coin 8s linear infinite;\n    left: 17.5%;\n  }\n  .coin-animated:nth-child(5) {\n    animation: coin 4s linear infinite;\n    left: 62.5%;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    transform: rotateY(180deg) translateZ(0.6rem);\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n  .coin-animated > .back_b {\n    transform: translateZ(-0.55rem);\n  }\n  .coin-animated > .front_b {\n    transform: translateZ(-0.05rem);\n  }\n  .coin-animated:before {\n    background: #e79119;\n    content: '';\n    height: 100%;\n    left: 50%;\n    margin-left: -.25rem;\n    position: absolute;\n    top: 0;\n    transform: rotateY(-90deg);\n    transform-origin: 100% 50%;\n    width: .6rem;\n  }\n\n  .coin-animated:after {\n    background: #E79119;\n    content: '';\n    height: .55rem;\n    left: 2.5%;\n    position: absolute;\n    top: 50%;\n    transform: rotateX(90deg) translateY(-.35rem);\n    transform-origin: 50% 50%;\n    width: 95%;\n  }\n@keyframes coin {\n  0% {\n    top: -10%;\n    transform: rotateY(0);\n  }\n  30% {\n    top: 90%;\n    transform: rotateY(360deg);\n  }\n  37.5% {\n    top: 65%;\n    transform: rotateX(65deg) rotateY(30deg);\n  }\n  45% {\n    top: 90%;\n    transform: rotateX(120deg) rotateY(30deg);\n  }\n  52.5% {\n    top: 80%;\n    transform: rotateX(180deg) rotateY(30deg);\n  }\n  60% {\n    top: 90%;\n    transform: rotateX(65deg) rotateY(-40deg);\n  }\n  62.5% {\n    transform: rotateX(65deg) rotateY(40deg);\n  }\n  65% {\n    transform: rotateX(65deg) rotateY(-20deg);\n  }\n  66.25% {\n    transform: rotateX(65deg) rotateY(20deg);\n  }\n  67.5%, 100% {\n    top: 90%;\n    transform: rotateX(65deg);\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "15": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/15/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/coin-animated.css\">\n    <title>Css Animation</title>\n  </head>\n  <body>\n    <div class=\"container\">\n    <div class=\"coin-animated\">\n      <span class=\"back\"></span>\n      <span class=\"back_b\"></span>\n      <span class=\"front\"></span>\n      <span class=\"front_b\"></span>\n    </div>\n    <div class=\"coin-animated\">\n      <span class=\"back\"></span>\n      <span class=\"back_b\"></span>\n      <span class=\"front\"></span>\n      <span class=\"front_b\"></span>\n    </div>\n    <div class=\"coin-animated\">\n      <span class=\"back\"></span>\n      <span class=\"back_b\"></span>\n      <span class=\"front\"></span>\n      <span class=\"front_b\"></span>\n    </div>\n    <div class=\"coin-animated\">\n      <span class=\"back\"></span>\n      <span class=\"back_b\"></span>\n      <span class=\"front\"></span>\n      <span class=\"front_b\"></span>\n    </div>\n    <div class=\"coin-animated\">\n      <span class=\"back\"></span>\n      <span class=\"back_b\"></span>\n      <span class=\"front\"></span>\n      <span class=\"front_b\"></span>\n    </div>\n    </div>\n  </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/coin-animated.css",
+    "lang": "css",
+    "code": "  .coin-animated {\n    height: 5rem;\n    margin: -3rem auto;\n    position: absolute;\n    transform-style: preserve-3d;\n    width: 5rem;\n  }\n  .coin-animated:nth-child(1) {\n    animation: coin 5s linear infinite;\n    left: 75%;\n  }\n  .coin-animated:nth-child(2) {\n    animation: coin 10s linear infinite;\n    left: 50%;\n  }\n  .coin-animated:nth-child(3) {\n    animation: coin 7.5s linear infinite;\n    left: 32.5%;\n  }\n  .coin-animated:nth-child(4) {\n    animation: coin 8s linear infinite;\n    left: 17.5%;\n  }\n  .coin-animated:nth-child(5) {\n    animation: coin 4s linear infinite;\n    left: 62.5%;\n  }\n  .coin-animated > .back,\n  .coin-animated > .back_b,\n  .coin-animated > .front,\n  .coin-animated > .front_b {\n    background: #e79119;\n    border-radius: 50%;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back {\n    transform: rotateY(180deg) translateZ(0.6rem);\n    z-index: 1;\n  }\n  .coin-animated > .front {\n    z-index: 2;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .back:after,\n  .coin-animated > .front:before,\n  .coin-animated > .front:after {\n    box-sizing: border-box;\n    height: 100%;\n    left: 0;\n    position: absolute;\n    top: 0;\n    width: 100%;\n  }\n  .coin-animated > .back:before,\n  .coin-animated > .front:before {\n    border: 0.6rem solid #FBB041;\n    border-radius: 50%;\n    content: '';\n  }\n  .coin-animated > .back:after,\n  .coin-animated > .front:after {\n    align-content: center;\n    align-items: center;\n    display: flex;\n    flex-wrap: wrap;\n    justify-content: center;\n    color: white;\n    font-family: Helvetica;\n    font-size: 1.5em;\n    font-weight: bold;\n    text-align: center;\n  }\n  .coin-animated > .back:after {\n    content: \"100\";\n  }\n  .coin-animated > .front:after {\n    content: \"DD\";\n  }\n  .coin-animated > .back_b {\n    transform: translateZ(-0.55rem);\n  }\n  .coin-animated > .front_b {\n    transform: translateZ(-0.05rem);\n  }\n  .coin-animated:before {\n    background: #e79119;\n    content: '';\n    height: 100%;\n    left: 50%;\n    margin-left: -.25rem;\n    position: absolute;\n    top: 0;\n    transform: rotateY(-90deg);\n    transform-origin: 100% 50%;\n    width: .6rem;\n  }\n\n  .coin-animated:after {\n    background: #E79119;\n    content: '';\n    height: .55rem;\n    left: 2.5%;\n    position: absolute;\n    top: 50%;\n    transform: rotateX(90deg) translateY(-.35rem);\n    transform-origin: 50% 50%;\n    width: 95%;\n  }\n@keyframes coin {\n  0% {\n    top: -10%;\n    transform: rotateY(0);\n  }\n  30% {\n    top: 90%;\n    transform: rotateY(360deg);\n  }\n  37.5% {\n    top: 65%;\n    transform: rotateX(65deg) rotateY(30deg);\n  }\n  45% {\n    top: 90%;\n    transform: rotateX(120deg) rotateY(30deg);\n  }\n  52.5% {\n    top: 80%;\n    transform: rotateX(180deg) rotateY(30deg);\n  }\n  60% {\n    top: 90%;\n    transform: rotateX(65deg) rotateY(-40deg);\n  }\n  62.5% {\n    transform: rotateX(65deg) rotateY(40deg);\n  }\n  65% {\n    transform: rotateX(65deg) rotateY(-20deg);\n  }\n  66.25% {\n    transform: rotateX(65deg) rotateY(20deg);\n  }\n  67.5%, 100% {\n    top: 90%;\n    transform: rotateX(65deg);\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": ".container {\n  background: #F5F5F5;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "0": {
+  "src": "/blog/build-a-3d-animation-using-only-css/live/15/index.html",
+  "files": [],
+  "note": null,
+  "height": 640
+ }
+}

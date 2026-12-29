@@ -1,0 +1,383 @@
+{
+ "01": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/01/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it.",
+  "height": 640
+ },
+ "02": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/02/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_tools.scss",
+    "lang": "scss",
+    "code": "// --assets/_tools.scss/\n\n@mixin flexbox($position, $variation: center) {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == \"h\" {\n      justify-content: unquote($variation);\n    } @else if $position == \"v\" {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    } @else if $position == \"t\" {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n\n// --assets/_variables.scss/\n\n//flex variations\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_character-container.scss",
+    "lang": "scss",
+    "code": ".character-container {\n  @include flexbox(\"h\");\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it.",
+  "height": 640
+ },
+ "03": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/03/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_tools.scss",
+    "lang": "scss",
+    "code": "// --assets/_tools.scss/\n\n@mixin flexbox($position, $variation: center) {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == \"h\" {\n      justify-content: unquote($variation);\n    } @else if $position == \"v\" {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    } @else if $position == \"t\" {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n\n// --assets/_variables.scss/\n\n//flex variations\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_character-container.scss",
+    "lang": "scss",
+    "code": ".character-container {\n  @include flexbox(\"h\", \"center\");\n  background-color: map-get($colors, background);\n  background-image: url(\"https://ci6.googleusercontent.com/proxy/I9_wxwrAhiuQpSmQIfB35bP7cJgiSwDoMBK_c4YT6OqAgUNJC16_aDnSZnh8SdaAl8GkmtJD9ywNLtc-on0P1BRqxtixRPX9IPjpUrtsutnz9zwgZNLcuzb7A8NiuCHCKtCwzAGtqkdqOzV3Od2sevYNA56VZ_Q-M2MenDw=s0-d-e1-ft#https://gallery.mailchimp.com/f124657d471cc3500de9b20fd/images/5a43e19b-4719-4f30-b13b-5e08a6e993b9.png\");\n  background-size: 80%;\n  height: $pixel-size*length(map-get($pixel-character, adam));\n  width: $pixel-size*length(map-get($pixel-character, adam));\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it.",
+  "height": 640
+ },
+ "04": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/04/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_tools.scss",
+    "lang": "scss",
+    "code": "// --assets/_tools.scss/\n\n@mixin flexbox($position, $variation: center) {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == \"h\" {\n      justify-content: unquote($variation);\n    } @else if $position == \"v\" {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    } @else if $position == \"t\" {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n\n// --assets/_variables.scss/\n\n//flex variations\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_character-container.scss",
+    "lang": "scss",
+    "code": ".character-container {\n  @include flexbox(\"h\", \"center\");\n  background-color: map-get($colors, background);\n  background-image: url(\"https://ci6.googleusercontent.com/proxy/I9_wxwrAhiuQpSmQIfB35bP7cJgiSwDoMBK_c4YT6OqAgUNJC16_aDnSZnh8SdaAl8GkmtJD9ywNLtc-on0P1BRqxtixRPX9IPjpUrtsutnz9zwgZNLcuzb7A8NiuCHCKtCwzAGtqkdqOzV3Od2sevYNA56VZ_Q-M2MenDw=s0-d-e1-ft#https://gallery.mailchimp.com/f124657d471cc3500de9b20fd/images/5a43e19b-4719-4f30-b13b-5e08a6e993b9.png\");\n  background-size: 80%;\n  height: $pixel-size*length(map-get($pixel-character, adam));\n  width: $pixel-size*length(map-get($pixel-character, adam));\n  overflow: hidden;\n  position: relative;\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  left: $pixel-size;\n  position: absolute;\n  top: -$pixel-size;\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it.",
+  "height": 640
+ },
+ "05": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/05/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_tools.scss",
+    "lang": "scss",
+    "code": "// --assets/_tools.scss/\n\n@mixin flexbox($position, $variation: center) {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == \"h\" {\n      justify-content: unquote($variation);\n    } @else if $position == \"v\" {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    } @else if $position == \"t\" {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n\n// --assets/_variables.scss/\n\n//flex variations\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_character-container.scss",
+    "lang": "scss",
+    "code": ".character-container {\n  @include flexbox(\"h\", \"center\");\n  background-color: map-get($colors, background);\n  background-image: url(\"https://ci6.googleusercontent.com/proxy/I9_wxwrAhiuQpSmQIfB35bP7cJgiSwDoMBK_c4YT6OqAgUNJC16_aDnSZnh8SdaAl8GkmtJD9ywNLtc-on0P1BRqxtixRPX9IPjpUrtsutnz9zwgZNLcuzb7A8NiuCHCKtCwzAGtqkdqOzV3Od2sevYNA56VZ_Q-M2MenDw=s0-d-e1-ft#https://gallery.mailchimp.com/f124657d471cc3500de9b20fd/images/5a43e19b-4719-4f30-b13b-5e08a6e993b9.png\");\n  background-size: 80%;\n  height: $pixel-size*length(map-get($pixel-character, adam)) + 8rem;\n  width: $pixel-size*length(map-get($pixel-character, adam)) + 3rem;\n  overflow: hidden;\n  position: relative;\n   > .title {\n    color: white;\n    font-family: sans-serif;\n    text-shadow: .2rem .2rem 0 black;\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  left: $pixel-size;\n  position: absolute;\n  top: 4rem;\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it.",
+  "height": 640
+ },
+ "06": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/06/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n  <div class=\"boots-shadow\"></div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_tools.scss",
+    "lang": "scss",
+    "code": "// --assets/_tools.scss/\n\n@mixin flexbox($position, $variation: center) {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == \"h\" {\n      justify-content: unquote($variation);\n    } @else if $position == \"v\" {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    } @else if $position == \"t\" {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n\n// --assets/_variables.scss/\n\n//flex variations\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_boots-shadow.scss",
+    "lang": "scss",
+    "code": ".boots-shadow {\n  height: 5.5%;\n  position: absolute;\n  right: 5%;\n  top: $pixel-size*length(map-get($pixel-character, adam));\n  width: 80%;\n}\n\n.boots-shadow {\n  &:after,\n  &:before {\n    border-radius: 50%;\n    box-shadow: inset 0 -1rem 5rem 2rem rgba(black, 0.65), 0 -1rem 3rem 1rem\n        rgba(black, 0.65);\n    content: \"\";\n    height: 100%;\n    width: 30%;\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_character-container.scss",
+    "lang": "scss",
+    "code": ".character-container {\n  @include flexbox(\"h\", \"center\");\n  background-color: map-get($colors, background);\n  background-image: url(\"https://ci6.googleusercontent.com/proxy/I9_wxwrAhiuQpSmQIfB35bP7cJgiSwDoMBK_c4YT6OqAgUNJC16_aDnSZnh8SdaAl8GkmtJD9ywNLtc-on0P1BRqxtixRPX9IPjpUrtsutnz9zwgZNLcuzb7A8NiuCHCKtCwzAGtqkdqOzV3Od2sevYNA56VZ_Q-M2MenDw=s0-d-e1-ft#https://gallery.mailchimp.com/f124657d471cc3500de9b20fd/images/5a43e19b-4719-4f30-b13b-5e08a6e993b9.png\");\n  background-size: 80%;\n  height: $pixel-size*length(map-get($pixel-character, adam)) + 8rem;\n  width: $pixel-size*length(map-get($pixel-character, adam)) + 3rem;\n  overflow: hidden;\n  position: relative;\n   > .title {\n    color: white;\n    font-family: sans-serif;\n    text-shadow: .2rem .2rem 0 black;\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  left: $pixel-size;\n  position: absolute;\n  top: 4rem;\n  height: $pixel-size*length(map-get($pixel-character, adam)) + 2.5rem;\n  width: $pixel-size*length(map-get($pixel-character, adam));\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it.",
+  "height": 640
+ },
+ "07": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/07/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n  <div class=\"boots-shadow\"></div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_tools.scss",
+    "lang": "scss",
+    "code": "// --assets/_tools.scss/\n\n@mixin flexbox($position, $variation: center) {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == \"h\" {\n      justify-content: unquote($variation);\n    } @else if $position == \"v\" {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    } @else if $position == \"t\" {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n\n// --assets/_variables.scss/\n\n//flex variations\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_boots-shadow.scss",
+    "lang": "scss",
+    "code": ".boots-shadow {\n  height: 5.5%;\n  position: absolute;\n  right: 5%;\n  top: $pixel-size*length(map-get($pixel-character, adam));\n  width: 80%;\n}\n\n.boots-shadow {\n  &:after,\n  &:before {\n    border-radius: 50%;\n    box-shadow: inset 0 -1rem 5rem 2rem rgba(black, 0.65), 0 -1rem 3rem 1rem\n        rgba(black, 0.65);\n    content: \"\";\n    height: 100%;\n    width: 30%;\n  }\n}\n\n\n.boots-shadow {\n  &:after {\n    right: 7.5%;\n  }\n  &:before {\n    left: 12.5%;\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_character-container.scss",
+    "lang": "scss",
+    "code": ".character-container {\n  @include flexbox(\"h\", \"center\");\n  background-color: map-get($colors, background);\n  background-image: url(\"https://ci6.googleusercontent.com/proxy/I9_wxwrAhiuQpSmQIfB35bP7cJgiSwDoMBK_c4YT6OqAgUNJC16_aDnSZnh8SdaAl8GkmtJD9ywNLtc-on0P1BRqxtixRPX9IPjpUrtsutnz9zwgZNLcuzb7A8NiuCHCKtCwzAGtqkdqOzV3Od2sevYNA56VZ_Q-M2MenDw=s0-d-e1-ft#https://gallery.mailchimp.com/f124657d471cc3500de9b20fd/images/5a43e19b-4719-4f30-b13b-5e08a6e993b9.png\");\n  background-size: 80%;\n  height: $pixel-size*length(map-get($pixel-character, adam)) + 8rem;\n  width: $pixel-size*length(map-get($pixel-character, adam)) + 3rem;\n  overflow: hidden;\n  position: relative;\n   > .title {\n    color: white;\n    font-family: sans-serif;\n    text-shadow: .2rem .2rem 0 black;\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  left: $pixel-size;\n  position: absolute;\n  top: 4rem;\n  height: $pixel-size*length(map-get($pixel-character, adam)) + 2.5rem;\n  width: $pixel-size*length(map-get($pixel-character, adam));\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it. The lesson gives the shadows position: absolute in words only, so this result adds that rule.",
+  "height": 640
+ },
+ "08": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-ii/live/08/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n  <div class=\"boots-shadow\"></div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_tools.scss",
+    "lang": "scss",
+    "code": "// --assets/_tools.scss/\n\n@mixin flexbox($position, $variation: center) {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == \"h\" {\n      justify-content: unquote($variation);\n    } @else if $position == \"v\" {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    } @else if $position == \"t\" {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n\n// --assets/_variables.scss/\n\n//flex variations\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_boots-shadow.scss",
+    "lang": "scss",
+    "code": ".boots-shadow {\n  height: 5.5%;\n  position: absolute;\n  right: 5%;\n  top: $pixel-size*length(map-get($pixel-character, adam));\n  width: 80%;\n}\n\n.boots-shadow {\n  &:after,\n  &:before {\n    border-radius: 50%;\n    box-shadow: inset 0 -1rem 5rem 2rem rgba(black, 0.65), 0 -1rem 3rem 1rem\n        rgba(black, 0.65);\n    content: \"\";\n    height: 100%;\n    width: 30%;\n  }\n}\n\n\n.boots-shadow {\n  &:after {\n    right: 7.5%;\n  }\n  &:before {\n    left: 12.5%;\n  }\n}\n\n.boots-shadow {\n  &:after,\n  &:before {\n    top: 35%;\n    transform: rotateX(80deg);\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_character-container.scss",
+    "lang": "scss",
+    "code": ".character-container {\n  @include flexbox(\"h\", \"center\");\n  background-color: map-get($colors, background);\n  background-image: url(\"https://ci6.googleusercontent.com/proxy/I9_wxwrAhiuQpSmQIfB35bP7cJgiSwDoMBK_c4YT6OqAgUNJC16_aDnSZnh8SdaAl8GkmtJD9ywNLtc-on0P1BRqxtixRPX9IPjpUrtsutnz9zwgZNLcuzb7A8NiuCHCKtCwzAGtqkdqOzV3Od2sevYNA56VZ_Q-M2MenDw=s0-d-e1-ft#https://gallery.mailchimp.com/f124657d471cc3500de9b20fd/images/5a43e19b-4719-4f30-b13b-5e08a6e993b9.png\");\n  background-size: 80%;\n  height: $pixel-size*length(map-get($pixel-character, adam)) + 8rem;\n  width: $pixel-size*length(map-get($pixel-character, adam)) + 3rem;\n  overflow: hidden;\n  position: relative;\n   > .title {\n    color: white;\n    font-family: sans-serif;\n    text-shadow: .2rem .2rem 0 black;\n  }\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  left: $pixel-size;\n  position: absolute;\n  top: 4rem;\n  height: $pixel-size*length(map-get($pixel-character, adam)) + 2.5rem;\n  width: $pixel-size*length(map-get($pixel-character, adam));\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map from Part I never closes with \");\", so this result closes it. The lesson gives the shadows position: absolute in words only, so this result adds that rule.",
+  "height": 640
+ }
+}

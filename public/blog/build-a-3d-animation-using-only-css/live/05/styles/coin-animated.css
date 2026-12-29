@@ -1,0 +1,24 @@
+  .coin-animated {
+    bottom: 0;
+    height: 5rem;
+    left: 0;
+    margin: auto;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    width: 5rem;
+  }
+  .coin-animated > .back,
+  .coin-animated > .back_b {
+    background: #e79119;
+    border-radius: 50%;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+  .coin-animated > .back {
+    z-index: 1;
+  }

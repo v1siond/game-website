@@ -1,0 +1,56 @@
+{
+ "01": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-i/live/01/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "05": {
+  "src": "/blog/build-your-own-8-bit-character-using-sass-part-i/live/05/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <link rel=\"stylesheet\" href=\"assets/stylesheets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"character-container\">\n    <h1 class=\"title\">Pixel Adam</h1>\n    <div class=\"pixel-adam\">\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/stylesheets/_functions.scss",
+    "lang": "scss",
+    "code": "@function build_character($character_draw, $size) {\n  $character: \"\";\n  $rows: length($character_draw);\n\n  @for $row-num from 1 through $rows {\n    $row: nth($character_draw, $row-num);\n\n    @for $col from 1 through length($row) {\n      $color-key: nth($row, $col);\n\n      $character: $character + ($size*$col) + \" \" + ($size*$row-num) + \" \" +\n        map-get($colors, $color-key);\n\n      @if not ($col == length($row) and $row-num == $rows) {\n        $character: $character + \",\";\n      }\n    }\n  }\n  @return unquote($character);\n}\n"
+   },
+   {
+    "name": "assets/stylesheets/_variables.scss",
+    "lang": "scss",
+    "code": "$colors: (\n  \"background\": #3e4c61,\n  \"r\": red,\n  \"b\": black,\n  \"m\": #c27a2e,\n  \"n\": #774c2a,\n  \"j\": #331a13,\n  \"f\": #1c74bb,\n  \"g\": #2db572,\n  \"d\": #251f21,\n  \"s\": #fdbe9f,\n  \"v\": #e5b180,\n  \"z\": #c69869,\n  \"t\": transparent,\n  \"w\": white,\n  \"a\": #b27a5d\n);\n\n$pixel-size: 1rem !default;\n"
+   },
+   {
+    "name": "assets/stylesheets/application.scss",
+    "lang": "scss",
+    "code": "@import \"variables\";\n@import \"characters/*.*\";\n@import \"functions\";\n@import \"tools\";\n@import \"normalize\";\n@import \"components/*.*\";\n"
+   },
+   {
+    "name": "assets/stylesheets/characters/_pixel-character.scss",
+    "lang": "scss",
+    "code": "$pixel-character: (\n  adam: (\n    ( t t t t t d d t t t t t t d d d d d d t t t t t t t t )\n    ( t d d t d s s d t t t d d s s s s s s d d t t t t t t )\n    ( d s s d d s s d t t d s s s s s s s s s d t t t t t t )\n    ( d s s s d s s d d d s s s s s s s s s s s d d t t t t )\n    ( t d s s s d d d d d s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d s s s s s s s s s s s s s s d t t t )\n    ( d s s s d s s s d b b b b b b b b b b b b b b d t t t )\n    ( d s s s s d d s d s s b b b b b b b b b b s s d t t t )\n    ( t d d s s s s d s s s s b b b s s b b b s s s s d t t )\n    ( t t t d d d d d s d s s s b s s s s b s s s d s d t t )\n    ( t t t t d s s d s d s s s s s s s s s s s s d s d t t )\n    ( t t t t d s s s d d s m m m m m m m m m m s d d t t t )\n    ( t t t t t d f f f f m m m s s s s s s m m m d t t t t )\n    ( t t t t t t d f f f m m m s w w w w s m m m d t t t t )\n    ( t t t t t t t d f f f m m s s s s s s m m d t t t t t )\n    ( t t t t t t t t d f f f m m m m m m m m f d d t t t t )\n    ( t t t t t t t t d f f f f m m m m m m f f f f d t t t )\n    ( t t t t t t t t t d f f f f m m m m f f f d d s d t t )\n    ( t t t t t t t t t t d f f f d m m d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f d d d d f f d s s s d t t )\n    ( t t t t t t t t t t d f f f f f f f f f d s s d t t t )\n    ( t t t t t t t t t t d f f f f f f f f f f d d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t t d n n n n n n n n n n n n d t t t t )\n    ( t t t t t t t t d n n n n n n n n n n n n n n d t t t )\n    ( t t t t t t t t d n n n n n j j j j n n n n n d t t t )\n    ( t t t t t t d d d n n n n j j j j j j n n n n d d d t )\n    ( t t t t t d b b b b b b b b d t t d b b b b b b b b d )\n    ( t t t t t d d b b b b b b d d t t d d b b b b b b d d )\n    ( t t t t t t d d d d d d d d t t t t d d d d d d d d t )\n  )\n"
+   },
+   {
+    "name": "assets/stylesheets/components/_pixel-adam.scss",
+    "lang": "scss",
+    "code": ".pixel-adam {\n  &:after {\n    content: \"\";\n    height: $pixel-size;\n    position: absolute;\n    width: $pixel-size;\n    box-shadow: build_character(map-get($pixel-character, adam), $pixel-size);\n  }\n}\n"
+   }
+  ],
+  "note": "The character map in the lesson never closes with \");\", so this result runs a copy with it closed.",
+  "height": 640
+ }
+}

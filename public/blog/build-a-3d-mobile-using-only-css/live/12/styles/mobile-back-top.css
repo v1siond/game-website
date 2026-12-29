@@ -1,0 +1,7 @@
+/* Support file, not lesson code. The lesson's ".mobile, .mobile-back" rule has "top: rem;", which is not a
+   valid value, so the browser drops it. With no top, the absolutely positioned .mobile-back stays where it
+   would be in the flow, below the front, and never moves behind it as the lesson describes. This gives
+   .mobile-back the top the front already has. */
+.mobile-back {
+  top: 0;
+}

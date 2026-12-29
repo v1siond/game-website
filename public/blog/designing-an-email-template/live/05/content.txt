@@ -1,0 +1,19 @@
+Title: Wild News
+
+Preheader: Turtles Born / Massive Crab Migration
+
+__________NewsBrandName___________
+
+new-one: Turtles born without problems in the island of...
+
+(link-to-new)
+
+------------------------------
+
+new-two: Massive crab migration
+
+And the massive crab migration continues to develop in...
+
+(link-to-new)
+
+------------------------------

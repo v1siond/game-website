@@ -1,0 +1,73 @@
+  $plum: #813772;
+  $tarawera: #062F4F;
+  $milano_red: #B82601;
+  $wild_sand: #F5F5F5;
+  $default-font: helvetica, arial, sans-serif;
+  $text-shadow: .1rem .1rem 0 black;
+  $default-transition: all .25s;
+
+
+  .banner-wrapper {
+    align-content: center;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: $plum;
+    height: 100vh;
+    width: 100%;
+  }
+
+  .banner-wrapper > .buttons-container {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .main-title {
+    color: white;
+    font-family: $default-font;
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-shadow: $text-shadow;
+    width: 100%;
+  }
+
+.default-button {
+  background-color: $wild_sand;
+  border-radius: .5rem;
+  color: darkgray;
+  cursor: pointer;
+  font-family: $default-font;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0 .5rem;
+  width: 15rem;
+  padding: .5rem;
+  text-align: center;
+  text-shadow: $text-shadow;
+  transition: $default-transition;
+  &:hover {
+    background: gray;
+    color: white;
+  }
+  &.-main,
+  &.-danger {
+    color: white;
+  }
+  &.-main {
+    background-color: $tarawera;
+    &:hover {
+      background-color: lighten($tarawera, 5%);
+    }
+  }
+  &.-danger {
+    background-color: $milano_red;
+    &:hover {
+      background-color: darken($milano_red, 5%);
+    }
+  }
+}

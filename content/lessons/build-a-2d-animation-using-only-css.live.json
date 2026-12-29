@@ -1,0 +1,217 @@
+{
+ "02": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/02/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n      <div class=\"container\">\n      </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "04": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/04/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n<body>\n    <div class=\"container\">\n      <div class=\"cloud-draw\"></div>\n    </div>\n</body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  background: white;\n  border-radius: 50%;\n  height: 4.5rem;\n  left: 25%;\n  position: absolute;\n  top: 20%;\n  width: 11rem;\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "06": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/06/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n<body>\n    <div class=\"container\">\n      <div class=\"cloud-draw\"></div>\n    </div>\n</body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  background: white;\n  border-radius: 50%;\n  height: 4.5rem;\n  left: 25%;\n  position: absolute;\n  top: 20%;\n  width: 11rem;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "07": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/07/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n  <div class=\"container\">\n    <div class=\"cloud-draw -big\"></div>\n    <div class=\"cloud-draw -small\"></div>\n    <div class=\"cloud-draw -mid\"></div>\n  </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  background: white;\n  border-radius: 50%;\n  height: 4.5rem;\n  left: 25%;\n  position: absolute;\n  top: 20%;\n  width: 11rem;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "08": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/08/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n  <div class=\"container\">\n    <div class=\"cloud-draw -big\"></div>\n    <div class=\"cloud-draw -small\"></div>\n    <div class=\"cloud-draw -mid\"></div>\n  </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  background: white;\n  border-radius: 50%;\n  left: 25%;\n  position: absolute;\n  top: 20%;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "10": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/10/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n  <div class=\"container\">\n    <div class=\"cloud-draw -big\"></div>\n    <div class=\"cloud-draw -small\"></div>\n    <div class=\"cloud-draw -mid\"></div>\n  </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "11": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/11/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n  <div class=\"container\">\n    <div class=\"cloud-draw -big\"></div>\n    <div class=\"cloud-draw -small\"></div>\n    <div class=\"cloud-draw -mid\"></div>\n  </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s alternate infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "12": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/12/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n  <div class=\"container\">\n    <div class=\"cloud-draw -big\"></div>\n    <div class=\"cloud-draw -small\"></div>\n    <div class=\"cloud-draw -mid\"></div>\n  </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s alternate 4;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "13": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/13/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n  <div class=\"container\">\n    <div class=\"cloud-draw -big\"></div>\n    <div class=\"cloud-draw -small\"></div>\n    <div class=\"cloud-draw -mid\"></div>\n  </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "14": {
+  "src": "/blog/build-a-2d-animation-using-only-css/live/14/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n    </head>\n    <body>\n  <div class=\"container\">\n    <div class=\"cloud-draw -big\"></div>\n    <div class=\"cloud-draw -small\"></div>\n    <div class=\"cloud-draw -mid\"></div>\n  </div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ }
+}

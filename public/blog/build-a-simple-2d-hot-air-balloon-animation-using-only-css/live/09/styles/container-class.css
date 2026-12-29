@@ -1,0 +1,10 @@
+/* Support file, not lesson code. The lesson's container.css starts with "container {" without the dot,
+   so it matches no element and the sky never shows. This applies the lesson's same declarations to the
+   .container div the lesson's markup uses. */
+.container {
+  background: lightblue;
+  height: 60vh;
+  overflow: hidden;
+  position: relative;
+  width: 50%;
+}

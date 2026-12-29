@@ -1,0 +1,64 @@
+  .aero-globe {
+    background: #ffd66e;
+    background-position: center center;
+    border-radius: 40%;
+    border-top: 0.15rem solid #b00000;
+    height: 4rem;
+    position: absolute;
+    width: 8rem;
+    z-index: 0;
+  }
+.aero-globe > .left,
+.aero-globe > .right,
+.aero-globe > .detailBottom {
+  background: #ffd66e;
+  position: absolute;
+}
+.aero-globe > .left,
+.aero-globe > .right {
+  border-radius: 40%;
+  height: 8rem;
+  top: 0;
+  width: 5rem;
+  z-index: 2;
+}
+.aero-globe > .left {
+  border-left: 0.15rem solid #b00000;
+  left: 5%;
+  transform: rotate(-30deg);
+}
+.aero-globe > .right {
+  border-right: 0.15rem solid #b00000;
+  right: 5%;
+  transform: rotate(30deg);
+}
+.aero-globe > .detailBottom {
+  border-bottom: 0.15rem solid #b00000;
+  border-radius: 50%;
+  bottom: -5rem;
+  height: 2rem;
+  left: 3rem;
+  width: 2rem;
+  z-index: 1;
+}
+.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {
+  background-color: #ffd66e;
+  border-bottom: 0.15rem solid #b00000;
+  border-radius: 10rem;
+  content: '';
+  height: 2.85rem;
+  position: absolute;
+  top: -.75rem;
+  width: 1rem;
+  z-index: 1;
+}
+.aero-globe > .detailBottom:before {
+  border-left: 0.15rem solid #b00000;
+  left: -.25rem;
+  transform: rotate(30deg);
+}
+.aero-globe > .detailBottom:after {
+  border-right: 0.15rem solid #b00000;
+  right: -.25rem;
+  transform: rotate(-30deg);
+}

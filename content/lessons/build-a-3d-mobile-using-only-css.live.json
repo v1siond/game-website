@@ -1,0 +1,234 @@
+{
+ "02": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/02/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "03": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/03/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n      <div class=\"screen\"></div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "04": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/04/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n      <div class=\"screen\"></div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 640
+ },
+ "05": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/05/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n      <div class=\"screen\"></div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front.",
+  "height": 640
+ },
+ "06": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/06/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n      <div class=\"screen\"></div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n  .mobile > .screen {\n    background: black;\n    border: .2rem solid grey;\n    box-sizing: border-box;\n    height: 100%;\n    position: relative;\n    width: 100%;\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front.",
+  "height": 640
+ },
+ "07": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/07/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n      <div class=\"screen\"></div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n  .mobile > .screen {\n    background: black;\n    border: .2rem solid grey;\n    box-sizing: border-box;\n    height: 100%;\n    position: relative;\n    width: 100%;\n  }\n  .mobile > .speaker,\n  .mobile > .button {\n    background-color: silver;\n    box-shadow: 0 0 0rem .05rem black;\n    content: '';\n    position: absolute;\n  }\n  .mobile > .speaker {\n    border-radius: 2rem;\n    top: 1.5rem;\n    height: .3rem;\n    left: calc(50% - 2.5rem);\n    width: 5rem;\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front.",
+  "height": 640
+ },
+ "08": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/08/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n      <div class=\"screen\"></div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n  .mobile > .screen {\n    background: black;\n    border: .2rem solid grey;\n    box-sizing: border-box;\n    height: 100%;\n    position: relative;\n    width: 100%;\n  }\n  .mobile > .speaker,\n  .mobile > .button {\n    background-color: silver;\n    box-shadow: 0 0 0rem .05rem black;\n    content: '';\n    position: absolute;\n  }\n  .mobile > .speaker {\n    border-radius: 2rem;\n    top: 1.5rem;\n    height: .3rem;\n    left: calc(50% - 2.5rem);\n    width: 5rem;\n  }\n  .mobile > .button {\n    border-radius: 50%;\n    cursor: pointer;\n    height: 2rem;\n    bottom: .5rem;\n    left: calc(50% - 1rem);\n    transition: all .5s;\n    width: 2rem;\n  }\n  .mobile > .button:hover {\n    background-color: #adadad;\n    transform: scale(1.05);\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front.",
+  "height": 640
+ },
+ "09": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/09/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n      <div class=\"screen\"></div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n  .mobile > .screen {\n    background: black;\n    border: .2rem solid grey;\n    box-sizing: border-box;\n    height: 100%;\n    position: relative;\n    width: 100%;\n  }\n  .mobile > .speaker,\n  .mobile > .button {\n    background-color: silver;\n    box-shadow: 0 0 0rem .05rem black;\n    content: '';\n    position: absolute;\n  }\n  .mobile > .speaker {\n    border-radius: 2rem;\n    top: 1.5rem;\n    height: .3rem;\n    left: calc(50% - 2.5rem);\n    width: 5rem;\n  }\n  .mobile > .button {\n    border-radius: 50%;\n    cursor: pointer;\n    height: 2rem;\n    bottom: .5rem;\n    left: calc(50% - 1rem);\n    transition: all .5s;\n    width: 2rem;\n  }\n  .mobile > .button:hover {\n    background-color: #adadad;\n    transform: scale(1.05);\n  }\n  .mobile > .button:hover > .tool-tip {\n    opacity: 1;\n    transform: scale(1);\n  }\n  .mobile > .button > .tool-tip {\n    background: black;\n    border-radius: 5rem;\n    color: white;\n    display: block;\n    opacity: 0;\n    padding: .35rem;\n    position: absolute;\n    right: -6rem;\n    text-align: center;\n    transition: opacity 1s;\n    width: 5rem;\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front.",
+  "height": 640
+ },
+ "10": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/10/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n  <div class=\"screen\">\n    <div class=\"slider\">\n      <img class='image' src=\"images/example.jpg\">\n      <img class='image' src=\"images/example1.jpg\">\n      <img class='image' src=\"images/example2.gif\">\n      <img class='image' src=\"images/example3.jpg\">\n    </div>\n  </div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n  .mobile > .screen {\n    background: black;\n    border: .2rem solid grey;\n    box-sizing: border-box;\n    height: 100%;\n    position: relative;\n    width: 100%;\n  }\n  .mobile > .speaker,\n  .mobile > .button {\n    background-color: silver;\n    box-shadow: 0 0 0rem .05rem black;\n    content: '';\n    position: absolute;\n  }\n  .mobile > .speaker {\n    border-radius: 2rem;\n    top: 1.5rem;\n    height: .3rem;\n    left: calc(50% - 2.5rem);\n    width: 5rem;\n  }\n  .mobile > .button {\n    border-radius: 50%;\n    cursor: pointer;\n    height: 2rem;\n    bottom: .5rem;\n    left: calc(50% - 1rem);\n    transition: all .5s;\n    width: 2rem;\n  }\n  .mobile > .button:hover {\n    background-color: #adadad;\n    transform: scale(1.05);\n  }\n  .mobile > .button:hover > .tool-tip {\n    opacity: 1;\n    transform: scale(1);\n  }\n  .mobile > .button > .tool-tip {\n    background: black;\n    border-radius: 5rem;\n    color: white;\n    display: block;\n    opacity: 0;\n    padding: .35rem;\n    position: absolute;\n    right: -6rem;\n    text-align: center;\n    transition: opacity 1s;\n    width: 5rem;\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front. The pictures of the lesson were not published with it, so the screen shows stand-in pictures.",
+  "height": 640
+ },
+ "11": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/11/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n  <div class=\"screen\">\n    <div class=\"slider\">\n      <img class='image' src=\"images/example.jpg\">\n      <img class='image' src=\"images/example1.jpg\">\n      <img class='image' src=\"images/example2.gif\">\n      <img class='image' src=\"images/example3.jpg\">\n    </div>\n  </div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n  .mobile > .screen,\n  .mobile > .screen > .slider {\n    background: black;\n    box-sizing: border-box;\n    display: flex;\n    height: 100%;\n    position: relative;\n     }\n  .mobile > .screen {\n    border: .2rem solid grey;\n    overflow: hidden;\n  }\n  .mobile > .screen > .slider {\n    width: 400%;\n  }\n  .mobile > .screen > .slider > .image {\n    max-width: 100%;\n  }\n  .mobile > .speaker,\n  .mobile > .button {\n    background-color: silver;\n    box-shadow: 0 0 0rem .05rem black;\n    content: '';\n    position: absolute;\n  }\n  .mobile > .speaker {\n    border-radius: 2rem;\n    top: 1.5rem;\n    height: .3rem;\n    left: calc(50% - 2.5rem);\n    width: 5rem;\n  }\n  .mobile > .button {\n    border-radius: 50%;\n    cursor: pointer;\n    height: 2rem;\n    bottom: .5rem;\n    left: calc(50% - 1rem);\n    transition: all .5s;\n    width: 2rem;\n  }\n  .mobile > .button:hover {\n    background-color: #adadad;\n    transform: scale(1.05);\n  }\n  .mobile > .button:hover > .tool-tip {\n    opacity: 1;\n    transform: scale(1);\n  }\n  .mobile > .button > .tool-tip {\n    background: black;\n    border-radius: 5rem;\n    color: white;\n    display: block;\n    opacity: 0;\n    padding: .35rem;\n    position: absolute;\n    right: -6rem;\n    text-align: center;\n    transition: opacity 1s;\n    width: 5rem;\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front. The pictures of the lesson were not published with it, so the screen shows stand-in pictures.",
+  "height": 640
+ },
+ "12": {
+  "src": "/blog/build-a-3d-mobile-using-only-css/live/12/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/mobile-back-top.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"mobile\">\n  <div class=\"screen\">\n    <div class=\"slider\">\n      <img class='image' src=\"images/example.jpg\">\n      <img class='image' src=\"images/example1.jpg\">\n      <img class='image' src=\"images/example2.gif\">\n      <img class='image' src=\"images/example3.jpg\">\n    </div>\n  </div>\n      <div class=\"speaker\"></div>\n      <div class=\"button\">\n        <div class=\"tool-tip\">Click me!</div>\n      </div>\n    </div>\n    <div class=\"mobile-back\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "  .container {\n    background: #F5F5F5;\n    height: 100vh;\n    overflow: hidden;\n    perspective: 80em;\n    position: relative;\n    width: 50%;\n  }\n"
+   },
+   {
+    "name": "styles/mobile.css",
+    "lang": "css",
+    "code": "  .mobile,\n  .mobile-back {\n    background-color: #F5F5F5;\n    border: 0.05rem solid #333333;\n    border-radius: 1.85rem;\n    box-shadow: inset 0 0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0 -0.2rem 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset 0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), inset -0.3rem 0 1.5rem -0.5rem rgba(0, 0, 0, 0.35), 0 .75rem 1rem -.5rem rgba(0, 0, 0, 0.5);\n    height: 25rem;\n    left: 10%;\n    outline: 1px solid transparent;\n    padding: 3rem 1.5rem;\n    position: relative;\n    top: rem;\n    transform: rotateY(-20deg);\n    width: 15rem;\n    z-index: 5;\n  }\n  .mobile-back {\n    position: absolute;\n    transform: rotateY(-20deg) translateZ(-1.5rem);\n    z-index: 1;\n  }\n  .mobile > .screen,\n  .mobile > .screen > .slider {\n    background: black;\n    box-sizing: border-box;\n    display: flex;\n    height: 100%;\n    position: relative;\n     }\n  .mobile > .screen {\n    border: .2rem solid grey;\n    overflow: hidden;\n  }\n  @keyframes slider {\n    0%, 20% {\n      left: 0;\n    }\n    25%, 45% {\n      left: -100%;\n    }\n    50%, 70% {\n      left: -200%;\n    }\n    75%, 100% {\n      left: -300%;\n    }\n  }\n\n  .mobile > .screen > .slider {\n    animation: slider 15s alternate infinite;\n    width: 400%;\n  }\n  .mobile > .screen > .slider > .image {\n    max-width: 100%;\n  }\n  .mobile > .speaker,\n  .mobile > .button {\n    background-color: silver;\n    box-shadow: 0 0 0rem .05rem black;\n    content: '';\n    position: absolute;\n  }\n  .mobile > .speaker {\n    border-radius: 2rem;\n    top: 1.5rem;\n    height: .3rem;\n    left: calc(50% - 2.5rem);\n    width: 5rem;\n  }\n  .mobile > .button {\n    border-radius: 50%;\n    cursor: pointer;\n    height: 2rem;\n    bottom: .5rem;\n    left: calc(50% - 1rem);\n    transition: all .5s;\n    width: 2rem;\n  }\n  .mobile > .button:hover {\n    background-color: #adadad;\n    transform: scale(1.05);\n  }\n  .mobile > .button:hover > .tool-tip {\n    opacity: 1;\n    transform: scale(1);\n  }\n  .mobile > .button > .tool-tip {\n    background: black;\n    border-radius: 5rem;\n    color: white;\n    display: block;\n    opacity: 0;\n    padding: .35rem;\n    position: absolute;\n    right: -6rem;\n    text-align: center;\n    transition: opacity 1s;\n    width: 5rem;\n  }\n"
+   }
+  ],
+  "note": "The \".mobile, .mobile-back\" rule has \"top: rem;\", which the browser drops, so this result gives .mobile-back the same top as the front. The pictures of the lesson were not published with it, so the screen shows stand-in pictures.",
+  "height": 640
+ }
+}

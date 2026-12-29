@@ -1,0 +1,43 @@
+.boots-shadow {
+  height: 5.5%;
+  position: absolute;
+  right: 5%;
+  top: $pixel-size*length(map-get($pixel-character, adam));
+  width: 80%;
+}
+
+.boots-shadow {
+  &:after,
+  &:before {
+    border-radius: 50%;
+    box-shadow: inset 0 -1rem 5rem 2rem rgba(black, 0.65), 0 -1rem 3rem 1rem
+        rgba(black, 0.65);
+    content: "";
+    height: 100%;
+    width: 30%;
+  }
+}
+
+.boots-shadow {
+  &:after,
+  &:before {
+    position: absolute;
+  }
+}
+
+.boots-shadow {
+  &:after {
+    right: 7.5%;
+  }
+  &:before {
+    left: 12.5%;
+  }
+}
+
+.boots-shadow {
+  &:after,
+  &:before {
+    top: 35%;
+    transform: rotateX(80deg);
+  }
+}

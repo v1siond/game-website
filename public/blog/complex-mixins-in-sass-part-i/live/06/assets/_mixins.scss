@@ -1,0 +1,31 @@
+@mixin flex_center {
+  align-content: center;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@mixin mobile{
+  @media (min-width: #{$sm}) {
+    @content;
+  }
+}
+
+@mixin tablet{
+  @media (min-width: #{$md}) {
+    @content;
+  }
+}
+
+@mixin media($breakpoint, $type: min) {
+  @if map_has_key($breakpoints, $breakpoint) {
+    $width: map_get($breakpoints, $breakpoint);
+    @if $type == max {
+      $width: $width - .1rem;
+    }
+    @media only screen and (#{$type}-width: $width) {
+      @content;
+    }
+  }
+}

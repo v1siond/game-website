@@ -1,0 +1,6 @@
+/* Support file, not lesson code. The lesson says "we have our coin animated" after the keyframes, and later
+   "we delete the animation from our main class", but the line that applies it is not shown. This is that
+   line, with the 5s duration the lesson gives the first coin. */
+.coin-animated {
+  animation: coin 5s linear infinite;
+}

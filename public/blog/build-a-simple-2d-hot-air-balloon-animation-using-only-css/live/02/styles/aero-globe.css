@@ -1,0 +1,10 @@
+  .aero-globe {
+    background: #ffd66e;
+    background-position: center center;
+    border-radius: 40%;
+    border-top: 0.15rem solid #b00000;
+    height: 4rem;
+    position: absolute;
+    width: 8rem;
+    z-index: 0;
+  }

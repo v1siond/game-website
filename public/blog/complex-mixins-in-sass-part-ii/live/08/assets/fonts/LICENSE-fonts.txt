@@ -1,0 +1,3 @@
+Stand-in for the lesson's gothic fonts (not available): URW Gothic by (URW)++, from the system package fonts-urw-base35,
+AGPL-3 with font exception, https://github.com/ArtifexSoftware/urw-base35-fonts. OpenType data under the .ttf names the lesson's code asks for:
+gothic = URW Gothic Book, gothicb = Demi, gothicbi = Demi Oblique, gothici = Book Oblique.

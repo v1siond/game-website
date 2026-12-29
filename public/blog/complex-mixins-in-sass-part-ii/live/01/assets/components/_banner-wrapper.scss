@@ -1,0 +1,5 @@
+.banner-wrapper {
+  @include flexbox('t', 'center');
+  background-color: $plum;
+  height: 100vh;
+}

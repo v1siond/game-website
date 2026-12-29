@@ -1,0 +1,381 @@
+{
+ "01": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/01/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "02": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/02/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "03": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/03/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "04": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/04/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "05": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/05/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "06": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/06/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "07": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/07/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "08": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/08/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n  .aero-globe > .basket:before {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-left: none;\n    content: '';\n    height: 100%;\n    right: -50%;\n    position: absolute;\n    top: -.1rem;\n    transform: skewX(-45deg);\n    width: 100%;\n  }\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "09": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/09/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": "  .aero-globe {\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n  .aero-globe > .basket:before {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-left: none;\n    content: '';\n    height: 100%;\n    right: -50%;\n    position: absolute;\n    top: -.1rem;\n    transform: skewX(-45deg);\n    width: 100%;\n  }\n@keyframes globo_move {\n  0% {\n    left: 35%;\n    top: 5%;\n  }\n  100% {\n    left: 35%;\n    top: 15%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "10": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/10/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": ".aero-globe {\n  animation: globo_move 15s alternate infinite;\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n  .aero-globe > .basket:before {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-left: none;\n    content: '';\n    height: 100%;\n    right: -50%;\n    position: absolute;\n    top: -.1rem;\n    transform: skewX(-45deg);\n    width: 100%;\n  }\n@keyframes globo_move {\n  0% {\n    left: 35%;\n    top: 5%;\n  }\n  100% {\n    left: 35%;\n    top: 15%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "11": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/11/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": ".aero-globe {\n  animation: globo_move 15s linear infinite;\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n  .aero-globe > .basket:before {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-left: none;\n    content: '';\n    height: 100%;\n    right: -50%;\n    position: absolute;\n    top: -.1rem;\n    transform: skewX(-45deg);\n    width: 100%;\n  }\n@keyframes globo_move {\n  0% {\n    left: 35%;\n    top: 5%;\n  }\n  100% {\n    left: 35%;\n    top: 15%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "12": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/12/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": ".aero-globe {\n  animation: globo_move 15s alternate infinite;\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n  .aero-globe > .basket:before {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-left: none;\n    content: '';\n    height: 100%;\n    right: -50%;\n    position: absolute;\n    top: -.1rem;\n    transform: skewX(-45deg);\n    width: 100%;\n  }\n@keyframes globo_move {\n  0% {\n    left: 35%;\n    top: 5%;\n  }\n  100% {\n    left: 35%;\n    top: 15%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "13": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/13/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": ".aero-globe {\n  animation: globo_move 15s alternate infinite;\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n  .aero-globe > .basket:before {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-left: none;\n    content: '';\n    height: 100%;\n    right: -50%;\n    position: absolute;\n    top: -.1rem;\n    transform: skewX(-45deg);\n    width: 100%;\n  }\n@keyframes globo_move {\n  0% {\n    left: 15%;\n    top: 5%;\n  }\n  25% {\n    left: 15%;\n    top: 15%;\n  }\n  40% {\n    top: 10%;\n  }\n  50% {\n    top: 5%;\n  }\n  60% {\n    top: 15%;\n  }\n  75% {\n    top: 15%;\n  }\n  100% {\n    left: 45%;\n    top: 5%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "14": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/14/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n  <html lang=\"en\">\n    <head>\n      <meta charset=\"UTF-8\">\n      <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n      <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n      <title>Css Animation</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/clouds.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/container-class.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/aero-globe.css\">\n    </head>\n    <body>\n<div class=\"container\">\n  <div class=\"aero-globe\">\n    <div class=\"left\"></div>\n    <div class=\"right\"></div>\n    <div class=\"detailBottom\"></div>\n    <div class=\"stripRight\"></div>\n    <div class=\"stripLeft\"></div>\n    <div class=\"basket\"></div>\n  </div>\n  <div class=\"cloud-draw -big\"></div>\n  <div class=\"cloud-draw -small\"></div>\n  <div class=\"cloud-draw -mid\"></div>\n</div>\n    </body>\n  </html>\n"
+   },
+   {
+    "name": "styles/aero-globe.css",
+    "lang": "css",
+    "code": ".aero-globe {\n  animation: globo_move 15s alternate infinite;\n    background: #ffd66e;\n    background-position: center center;\n    border-radius: 40%;\n    border-top: 0.15rem solid #b00000;\n    height: 4rem;\n    position: absolute;\n    width: 8rem;\n    z-index: 0;\n  }\n.aero-globe > .left,\n.aero-globe > .right,\n.aero-globe > .detailBottom {\n  background: #ffd66e;\n  position: absolute;\n}\n.aero-globe > .left,\n.aero-globe > .right {\n  border-radius: 40%;\n  height: 8rem;\n  top: 0;\n  width: 5rem;\n  z-index: 2;\n}\n.aero-globe > .left {\n  border-left: 0.15rem solid #b00000;\n  left: 5%;\n  transform: rotate(-30deg);\n}\n.aero-globe > .right {\n  border-right: 0.15rem solid #b00000;\n  right: 5%;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom {\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 50%;\n  bottom: -5rem;\n  height: 2rem;\n  left: 3rem;\n  width: 2rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before, .aero-globe > .detailBottom:after {\n  background-color: #ffd66e;\n  border-bottom: 0.15rem solid #b00000;\n  border-radius: 10rem;\n  content: '';\n  height: 2.85rem;\n  position: absolute;\n  top: -.75rem;\n  width: 1rem;\n  z-index: 1;\n}\n.aero-globe > .detailBottom:before {\n  border-left: 0.15rem solid #b00000;\n  left: -.25rem;\n  transform: rotate(30deg);\n}\n.aero-globe > .detailBottom:after {\n  border-right: 0.15rem solid #b00000;\n  right: -.25rem;\n  transform: rotate(-30deg);\n}\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft,\n  .aero-globe > .basket {\n    position: absolute;\n  }\n  .aero-globe > .stripRight,\n  .aero-globe > .stripLeft {\n    background: black;\n    height: 9rem;\n    top: 6rem;\n    width: .05rem;\n  }\n  .aero-globe > .stripRight {\n    right: 35%;\n    transform: rotate(-15deg);\n  }\n  .aero-globe > .stripLeft {\n    left: 35%;\n    transform: rotate(15deg);\n  }\n  .aero-globe > .basket {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-right: none;\n    height: 3rem;\n    left: 1.75rem;\n    top: 14rem;\n    transform: skewX(25deg);\n    width: 3rem;\n  }\n  .aero-globe > .basket:before {\n    background: #e0ab2f;\n    border: 0.1rem solid #3f1010;\n    border-left: none;\n    content: '';\n    height: 100%;\n    right: -50%;\n    position: absolute;\n    top: -.1rem;\n    transform: skewX(-45deg);\n    width: 100%;\n  }\n@keyframes globo_move {\n  0% {\n    left: 15%;\n    top: 5%;\n  }\n  100% {\n    left: 45%;\n    top: 5%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/clouds.css",
+    "lang": "css",
+    "code": ".cloud-draw {\n  animation: wind_horizontal 10s linear infinite;\n  background: white;\n  border-radius: 50%;\n  position: absolute;\n}\n.cloud-draw:before, .cloud-draw:after {\n  background: linear-gradient(to top, #EFEBE5 5%, white 100%);\n  border-radius: 50%;\n  content: '';\n  height: 100%;\n  position: absolute;\n  top: 50%;\n}\n.cloud-draw:before {\n  width: 75%;\n  left: -20%;\n}\n.cloud-draw:after {\n  width: 100%;\n  right: -20%;\n}\n.cloud-draw.-big {\n  animation: wind_horizontal 17.5s linear infinite;\n  height: 6rem;\n  top: 5%;\n  width: 15rem;\n}\n.cloud-draw.-mid {\n  animation: wind_horizontal 10s linear infinite;\n  height: 4.5rem;\n  top: 70%;\n  width: 11rem;\n}\n.cloud-draw.-small {\n  animation: wind_horizontal 15s linear infinite;\n  height: 3rem;\n  top: 45%;\n  width: 5rem;\n}\n@keyframes wind_horizontal {\n  0% {\n    left: 105%;\n    opacity: 1;\n  }\n  65% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 0;\n    left: -100%;\n  }\n}\n"
+   },
+   {
+    "name": "styles/container.css",
+    "lang": "css",
+    "code": "container {\n  background: lightblue;\n  height: 60vh;\n  overflow: hidden;\n  position: relative;\n  width: 50%;\n}\n"
+   }
+  ],
+  "note": "The container rule in the lesson starts with \"container {\" without the dot, so this result also runs it as \".container\".",
+  "height": 640
+ },
+ "0": {
+  "src": "/blog/build-a-simple-2d-hot-air-balloon-animation-using-only-css/live/14/index.html",
+  "files": [],
+  "note": null,
+  "height": 640
+ }
+}

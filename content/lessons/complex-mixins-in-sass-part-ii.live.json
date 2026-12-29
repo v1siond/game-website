@@ -1,0 +1,212 @@
+{
+ "01": {
+  "src": "/blog/complex-mixins-in-sass-part-ii/live/01/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <link rel=\"stylesheet\" href=\"assets/normalize.css\">\n  <link rel=\"stylesheet\" href=\"assets/application.css\">\n  <title>Sass Features</title>\n</head>\n<body>\n  <div class=\"banner-wrapper\">\n    <h1 class=\"main-title\">Welcome to our site</h1>\n    <div class=\"buttons-container\">\n      <div class=\"default-button -main\">Sign in</div>\n      <div class=\"default-button -danger\">Sign up</div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/_elements.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper,\n.buttons-container,\n.main-title {\n  width: 100%;\n}\n\n.banner-wrapper,\n.buttons-container {\n  @include flex_center();\n}\n\n.main-title,\n.default-button {\n  font-family: $default-font;\n  font-weight: bold;\n  text-align: center;\n  text-shadow: $text-shadow;\n}\n"
+   },
+   {
+    "name": "assets/_mixins.scss",
+    "lang": "scss",
+    "code": "@mixin flex_center {\n  align-content: center;\n  align-items: center;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n}\n\n@mixin mobile{\n  @media (min-width: #{$sm}) {\n    @content;\n  }\n}\n\n@mixin tablet{\n  @media (min-width: #{$md}) {\n    @content;\n  }\n}\n\n@mixin media($breakpoint, $type: min) {\n  @if map_has_key($breakpoints, $breakpoint) {\n    $width: map_get($breakpoints, $breakpoint);\n    @if $type == max {\n      $width: $width - .1rem;\n    }\n    @media only screen and (#{$type}-width: $width) {\n      @content;\n    }\n  }\n}\n\n@mixin flexbox($position, $variation: 'default') {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == 'h' {\n      justify-content: unquote($variation);\n    }\n    @else if $position == 'v' {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n    @else if $position == 't' {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n\n"
+   },
+   {
+    "name": "assets/_variables.scss",
+    "lang": "scss",
+    "code": "$plum: #813772;\n$tarawera: #062F4F;\n$milano_red: #B82601;\n$wild_sand: #F5F5F5;\n$default-font: helvetica, arial, sans-serif;\n$text-shadow: .1rem .1rem 0 black;\n$default-transition: all .25s;\n\n$sm: 30rem;\n$md: 48rem;\n\n$breakpoints: (\n  \"xs\": 30rem,\n  \"sm\": 35.5rem,\n  \"md\": 48rem,\n  \"lg\": 64rem,\n  \"xl\": 80rem\n);\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/components/_banner-wrapper.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper {\n  @include flexbox('t', 'center');\n  background-color: $plum;\n  height: 100vh;\n}\n"
+   },
+   {
+    "name": "assets/components/_default-button.scss",
+    "lang": "scss",
+    "code": ".default-button {\n  background-color: $wild_sand;\n  border-radius: .5rem;\n  color: darkgray;\n  cursor: pointer;\n  font-family: $default-font;\n  font-size: 1.25rem;\n  font-weight: bold;\n  margin: .5rem auto;\n  width: 15rem;\n  padding: .5rem;\n  text-align: center;\n  text-shadow: $text-shadow;\n  transition: $default-transition;\n  &:hover {\n    background: gray;\n    color: white;\n  }\n  &.-main,\n  &.-danger {\n    color: white;\n  }\n  &.-main {\n    background-color: $tarawera;\n    &:hover {\n      background-color: lighten($tarawera, 5%);\n    }\n  }\n  &.-danger {\n    background-color: $milano_red;\n    &:hover {\n      background-color: darken($milano_red, 5%);\n    }\n  }\n    margin: 0 .5rem;\n  }\n}\n"
+   },
+   {
+    "name": "assets/components/_main-title.scss",
+    "lang": "scss",
+    "code": ".main-title {\n  color: white;\n  font-size: 3rem;\n  margin-bottom: 1rem;\n}\n"
+   }
+  ],
+  "note": "The lesson describes importing the partials without printing application.scss, so this result writes those @import lines. The lesson writes media('sm\u2019) with a curly closing quote, which Sass cannot compile, so this result runs a copy with a straight quote.",
+  "height": 640
+ },
+ "03": {
+  "src": "/blog/complex-mixins-in-sass-part-ii/live/03/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <link rel=\"stylesheet\" href=\"assets/normalize.css\">\n  <link rel=\"stylesheet\" href=\"assets/application.css\">\n  <title>Sass Features</title>\n</head>\n  <div class=\"banner-wrapper\">\n    <h1 class=\"main-title\">Welcome to our site</h1>\n    <div class=\"buttons-container\">\n      <div class=\"default-button -main\">Sign in</div>\n      <div class=\"default-button -danger\">Sign up</div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/_elements.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper,\n.buttons-container,\n.main-title {\n  width: 100%;\n}\n\n.banner-wrapper,\n.buttons-container {\n  @include flex_center();\n}\n\n.main-title,\n.default-button {\n  font-family: $default-font;\n  font-weight: bold;\n  text-align: center;\n  text-shadow: $text-shadow;\n}\n\n@include theme(theme-example, $tarawera, $plum, $milano_red);\n@include theme(theme-blue, blue, $tarawera);\n"
+   },
+   {
+    "name": "assets/_mixins.scss",
+    "lang": "scss",
+    "code": "@mixin flex_center {\n  align-content: center;\n  align-items: center;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n}\n\n@mixin mobile{\n  @media (min-width: #{$sm}) {\n    @content;\n  }\n}\n\n@mixin tablet{\n  @media (min-width: #{$md}) {\n    @content;\n  }\n}\n\n@mixin media($breakpoint, $type: min) {\n  @if map_has_key($breakpoints, $breakpoint) {\n    $width: map_get($breakpoints, $breakpoint);\n    @if $type == max {\n      $width: $width - .1rem;\n    }\n    @media only screen and (#{$type}-width: $width) {\n      @content;\n    }\n  }\n}\n\n@mixin flexbox($position, $variation: 'default') {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == 'h' {\n      justify-content: unquote($variation);\n    }\n    @else if $position == 'v' {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n    @else if $position == 't' {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n\n@mixin theme($name, $color, $header: $color, $danger: $milano_red, $secondary: lighten($color, 15%)) {\n  .#{$name} {\n    .banner-wrapper {\n      background-color: $header;\n    }\n    .default-button.-main {\n      background-color: $color;\n      &:hover {\n        background-color: darken($color, 10%);\n      }\n    }\n    .default-button.-danger {\n      background-color: $danger;\n      &:hover {\n        background-color: darken($danger, 10%);\n      }\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/_variables.scss",
+    "lang": "scss",
+    "code": "$plum: #813772;\n$tarawera: #062F4F;\n$milano_red: #B82601;\n$wild_sand: #F5F5F5;\n$default-font: helvetica, arial, sans-serif;\n$text-shadow: .1rem .1rem 0 black;\n$default-transition: all .25s;\n\n$sm: 30rem;\n$md: 48rem;\n\n$breakpoints: (\n  \"xs\": 30rem,\n  \"sm\": 35.5rem,\n  \"md\": 48rem,\n  \"lg\": 64rem,\n  \"xl\": 80rem\n);\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/components/_banner-wrapper.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper {\n  box-sizing: border-box;\n  height: 100vh;\n  padding: 0 0.5rem;\n}\n"
+   },
+   {
+    "name": "assets/components/_default-button.scss",
+    "lang": "scss",
+    "code": ".default-button {\n  border-radius: 0.5rem;\n  color: darkgray;\n  cursor: pointer;\n  font-size: 1.25rem;\n  margin: 0.5rem auto;\n  width: 15rem;\n  padding: 0.5rem;\n  text-align: center;\n  transition: $default-transition;\n  @include media(\"md\") {\n    margin: 0 0.5rem;\n  }\n}\n"
+   },
+   {
+    "name": "assets/components/_main-title.scss",
+    "lang": "scss",
+    "code": ".main-title {\n  color: white;\n  font-size: 3rem;\n  margin-bottom: 1rem;\n}\n"
+   }
+  ],
+  "note": "The lesson describes importing the partials without printing application.scss, so this result writes those @import lines. The lesson writes media('sm\u2019) with a curly closing quote, which Sass cannot compile, so this result runs a copy with a straight quote. The lesson puts the theme class on the body in words only, so this result adds it to index.html.",
+  "height": 640
+ },
+ "04": {
+  "src": "/blog/complex-mixins-in-sass-part-ii/live/04/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <link rel=\"stylesheet\" href=\"assets/normalize.css\">\n  <link rel=\"stylesheet\" href=\"assets/application.css\">\n  <title>Sass Features</title>\n</head>\n  <div class=\"banner-wrapper\">\n    <h1 class=\"main-title\">Welcome to our site</h1>\n    <div class=\"buttons-container\">\n      <div class=\"default-button -main\">Sign in</div>\n      <div class=\"default-button -danger\">Sign up</div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/_elements.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper,\n.buttons-container,\n.main-title {\n  width: 100%;\n}\n\n.banner-wrapper,\n.buttons-container {\n  @include flex_center();\n}\n\n.main-title,\n.default-button {\n  font-family: $default-font;\n  font-weight: bold;\n  text-align: center;\n  text-shadow: $text-shadow;\n}\n\n@include theme(theme-example, $tarawera, $plum, $milano_red);\n@include theme(theme-blue, blue, $tarawera);\n"
+   },
+   {
+    "name": "assets/_mixins.scss",
+    "lang": "scss",
+    "code": "@mixin flex_center {\n  align-content: center;\n  align-items: center;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n}\n\n@mixin mobile{\n  @media (min-width: #{$sm}) {\n    @content;\n  }\n}\n\n@mixin tablet{\n  @media (min-width: #{$md}) {\n    @content;\n  }\n}\n\n@mixin media($breakpoint, $type: min) {\n  @if map_has_key($breakpoints, $breakpoint) {\n    $width: map_get($breakpoints, $breakpoint);\n    @if $type == max {\n      $width: $width - .1rem;\n    }\n    @media only screen and (#{$type}-width: $width) {\n      @content;\n    }\n  }\n}\n\n@mixin flexbox($position, $variation: 'default') {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == 'h' {\n      justify-content: unquote($variation);\n    }\n    @else if $position == 'v' {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n    @else if $position == 't' {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n\n@mixin theme($name, $color, $header: $color, $danger: $milano_red, $secondary: lighten($color, 15%)) {\n  .#{$name} {\n    .banner-wrapper {\n      background-color: $header;\n    }\n    .default-button.-main {\n      background-color: $color;\n      &:hover {\n        background-color: darken($color, 10%);\n      }\n    }\n    .default-button.-danger {\n      background-color: $danger;\n      &:hover {\n        background-color: darken($danger, 10%);\n      }\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/_variables.scss",
+    "lang": "scss",
+    "code": "$plum: #813772;\n$tarawera: #062F4F;\n$milano_red: #B82601;\n$wild_sand: #F5F5F5;\n$default-font: helvetica, arial, sans-serif;\n$text-shadow: .1rem .1rem 0 black;\n$default-transition: all .25s;\n\n$sm: 30rem;\n$md: 48rem;\n\n$breakpoints: (\n  \"xs\": 30rem,\n  \"sm\": 35.5rem,\n  \"md\": 48rem,\n  \"lg\": 64rem,\n  \"xl\": 80rem\n);\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/components/_banner-wrapper.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper {\n  box-sizing: border-box;\n  height: 100vh;\n  padding: 0 0.5rem;\n}\n"
+   },
+   {
+    "name": "assets/components/_default-button.scss",
+    "lang": "scss",
+    "code": ".default-button {\n  border-radius: 0.5rem;\n  color: darkgray;\n  cursor: pointer;\n  font-size: 1.25rem;\n  margin: 0.5rem auto;\n  width: 15rem;\n  padding: 0.5rem;\n  text-align: center;\n  transition: $default-transition;\n  @include media(\"md\") {\n    margin: 0 0.5rem;\n  }\n}\n"
+   },
+   {
+    "name": "assets/components/_main-title.scss",
+    "lang": "scss",
+    "code": ".main-title {\n  color: white;\n  font-size: 3rem;\n  margin-bottom: 1rem;\n}\n"
+   }
+  ],
+  "note": "The lesson describes importing the partials without printing application.scss, so this result writes those @import lines. The lesson writes media('sm\u2019) with a curly closing quote, which Sass cannot compile, so this result runs a copy with a straight quote. The lesson puts the theme class on the body in words only, so this result adds it to index.html.",
+  "height": 640
+ },
+ "06": {
+  "src": "/blog/complex-mixins-in-sass-part-ii/live/06/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <link rel=\"stylesheet\" href=\"assets/normalize.css\">\n  <link rel=\"stylesheet\" href=\"assets/application.css\">\n  <title>Sass Features</title>\n</head>\n  <div class=\"banner-wrapper\">\n    <h1 class=\"main-title\">Welcome to our site</h1>\n    <div class=\"buttons-container\">\n      <div class=\"default-button -main\">Sign in</div>\n      <div class=\"default-button -danger\">Sign up</div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/_elements.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper,\n.buttons-container,\n.main-title {\n  width: 100%;\n}\n\n.banner-wrapper,\n.buttons-container {\n  @include flex_center();\n}\n\n.main-title,\n.default-button {\n  font-family: $default-font;\n  font-weight: bold;\n  text-align: center;\n  text-shadow: $text-shadow;\n}\n\n@include theme(theme-example, $tarawera, $plum, $milano_red);\n@include theme(theme-blue, blue, $tarawera);\n\n// assets/_elements.scss\n@include font-face(\"gothic\");\n"
+   },
+   {
+    "name": "assets/_mixins.scss",
+    "lang": "scss",
+    "code": "@mixin flex_center {\n  align-content: center;\n  align-items: center;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n}\n\n@mixin mobile{\n  @media (min-width: #{$sm}) {\n    @content;\n  }\n}\n\n@mixin tablet{\n  @media (min-width: #{$md}) {\n    @content;\n  }\n}\n\n@mixin media($breakpoint, $type: min) {\n  @if map_has_key($breakpoints, $breakpoint) {\n    $width: map_get($breakpoints, $breakpoint);\n    @if $type == max {\n      $width: $width - .1rem;\n    }\n    @media only screen and (#{$type}-width: $width) {\n      @content;\n    }\n  }\n}\n\n@mixin flexbox($position, $variation: 'default') {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == 'h' {\n      justify-content: unquote($variation);\n    }\n    @else if $position == 'v' {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n    @else if $position == 't' {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n\n@mixin theme($name, $color, $header: $color, $danger: $milano_red, $secondary: lighten($color, 15%)) {\n  .#{$name} {\n    .banner-wrapper {\n      background-color: $header;\n    }\n    .default-button.-main {\n      background-color: $color;\n      &:hover {\n        background-color: darken($color, 10%);\n      }\n    }\n    .default-button.-danger {\n      background-color: $danger;\n      &:hover {\n        background-color: darken($danger, 10%);\n      }\n    }\n  }\n}\n\n@mixin font-face($font-name, $path: \"fonts/\", $weight: normal, $style: normal) {\n  @font-face {\n    font-family: quote($font-name);\n    src: url($path + $font-name + \".eot\");\n    src: url($path + $font-name + \".eot?#iefix\") format(\"embedded-opentype\"), url($path +\n          $font-name + \".woff\") format(\"woff\"),\n      url($path + $font-name + \".ttf\") format(\"truetype\"), url($path +\n          $font-name + \".svg##{$font-name}\") format(\"svg\");\n    font-weight: $weight;\n    font-style: $style;\n  }\n}\n"
+   },
+   {
+    "name": "assets/_variables.scss",
+    "lang": "scss",
+    "code": "$plum: #813772;\n$tarawera: #062F4F;\n$milano_red: #B82601;\n$wild_sand: #F5F5F5;\n$default-font: gothic, helvetica, arial, sans-serif;\n$text-shadow: .1rem .1rem 0 black;\n$default-transition: all .25s;\n\n$sm: 30rem;\n$md: 48rem;\n\n$breakpoints: (\n  \"xs\": 30rem,\n  \"sm\": 35.5rem,\n  \"md\": 48rem,\n  \"lg\": 64rem,\n  \"xl\": 80rem\n);\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n"
+   },
+   {
+    "name": "assets/components/_banner-wrapper.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper {\n  box-sizing: border-box;\n  height: 100vh;\n  padding: 0 0.5rem;\n}\n"
+   },
+   {
+    "name": "assets/components/_default-button.scss",
+    "lang": "scss",
+    "code": ".default-button {\n  border-radius: 0.5rem;\n  color: darkgray;\n  cursor: pointer;\n  font-size: 1.25rem;\n  margin: 0.5rem auto;\n  width: 15rem;\n  padding: 0.5rem;\n  text-align: center;\n  transition: $default-transition;\n  @include media(\"md\") {\n    margin: 0 0.5rem;\n  }\n}\n"
+   },
+   {
+    "name": "assets/components/_main-title.scss",
+    "lang": "scss",
+    "code": ".main-title {\n  color: white;\n  font-size: 3rem;\n  margin-bottom: 1rem;\n}\n"
+   }
+  ],
+  "note": "The lesson describes importing the partials without printing application.scss, so this result writes those @import lines. The lesson writes media('sm\u2019) with a curly closing quote, which Sass cannot compile, so this result runs a copy with a straight quote. The lesson puts the theme class on the body in words only, so this result adds it to index.html. The gothic font files of the lesson were not published with it, so this result uses URW Gothic in their place.",
+  "height": 640
+ },
+ "08": {
+  "src": "/blog/complex-mixins-in-sass-part-ii/live/08/assets/application.css",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <link rel=\"stylesheet\" href=\"assets/normalize.css\">\n  <link rel=\"stylesheet\" href=\"assets/application.css\">\n  <title>Sass Features</title>\n</head>\n  <div class=\"banner-wrapper\">\n    <h1 class=\"main-title\">Welcome to our site</h1>\n    <div class=\"buttons-container\">\n      <div class=\"default-button -main\">Sign in</div>\n      <div class=\"default-button -danger\">Sign up</div>\n    </div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "assets/_elements.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper,\n.buttons-container,\n.main-title {\n  width: 100%;\n}\n\n.banner-wrapper,\n.buttons-container {\n  @include flex_center();\n}\n\n.main-title,\n.default-button {\n  font-family: $default-font;\n  font-weight: bold;\n  text-align: center;\n  text-shadow: $text-shadow;\n}\n\n@include theme(theme-example, $tarawera, $plum, $milano_red);\n@include theme(theme-blue, blue, $tarawera);\n\n@include font-face($fonts);\n"
+   },
+   {
+    "name": "assets/_mixins.scss",
+    "lang": "scss",
+    "code": "@mixin flex_center {\n  align-content: center;\n  align-items: center;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n}\n\n@mixin mobile{\n  @media (min-width: #{$sm}) {\n    @content;\n  }\n}\n\n@mixin tablet{\n  @media (min-width: #{$md}) {\n    @content;\n  }\n}\n\n@mixin media($breakpoint, $type: min) {\n  @if map_has_key($breakpoints, $breakpoint) {\n    $width: map_get($breakpoints, $breakpoint);\n    @if $type == max {\n      $width: $width - .1rem;\n    }\n    @media only screen and (#{$type}-width: $width) {\n      @content;\n    }\n  }\n}\n\n@mixin flexbox($position, $variation: 'default') {\n  @if map_has_key($flex_variations, $variation) {\n    display: flex;\n    flex-wrap: wrap;\n    @if $position == 'h' {\n      justify-content: unquote($variation);\n    }\n    @else if $position == 'v' {\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n    @else if $position == 't' {\n      justify-content: unquote($variation);\n      align-content: unquote($variation);\n      align-items: unquote($variation);\n    }\n  }\n}\n\n@mixin theme($name, $color, $header: $color, $danger: $milano_red, $secondary: lighten($color, 15%)) {\n  .#{$name} {\n    .banner-wrapper {\n      background-color: $header;\n    }\n    .default-button.-main {\n      background-color: $color;\n      &:hover {\n        background-color: darken($color, 10%);\n      }\n    }\n    .default-button.-danger {\n      background-color: $danger;\n      &:hover {\n        background-color: darken($danger, 10%);\n      }\n    }\n  }\n}\n\n@mixin font-face($fonts, $path: 'fonts/', $weight: normal, $style: normal) {\n  @each $font in $fonts {\n    @font-face {\n      font-family: quote($font);\n      src: url( $path + $font + '.eot');\n      src: url( $path + $font + '.eot?#iefix')  format('embedded-opentype'),\n           url( $path + $font + '.woff') format('woff'),\n           url( $path + $font + '.ttf')  format('truetype'),\n           url( $path + $font + '.svg##{$font}')  format('svg');\n      font-weight: $weight;\n      font-style: $style;\n    }\n  }\n}\n"
+   },
+   {
+    "name": "assets/_variables.scss",
+    "lang": "scss",
+    "code": "$plum: #813772;\n$tarawera: #062F4F;\n$milano_red: #B82601;\n$wild_sand: #F5F5F5;\n$default-font: gothic, helvetica, arial, sans-serif;\n$text-shadow: .1rem .1rem 0 black;\n$default-transition: all .25s;\n\n$sm: 30rem;\n$md: 48rem;\n\n$breakpoints: (\n  \"xs\": 30rem,\n  \"sm\": 35.5rem,\n  \"md\": 48rem,\n  \"lg\": 64rem,\n  \"xl\": 80rem\n);\n\n$flex_variations: (\n  \"default\": true,\n  \"center\": true,\n  \"flex-end\": true,\n  \"flex-start\": true\n);\n\n$fonts: (\n  \"gothic\",\n  \"gothicb\",\n  \"gothicbi\",\n  \"gothici\"\n);\n"
+   },
+   {
+    "name": "assets/components/_banner-wrapper.scss",
+    "lang": "scss",
+    "code": ".banner-wrapper {\n  box-sizing: border-box;\n  height: 100vh;\n  padding: 0 0.5rem;\n}\n"
+   },
+   {
+    "name": "assets/components/_default-button.scss",
+    "lang": "scss",
+    "code": ".default-button {\n  border-radius: 0.5rem;\n  color: darkgray;\n  cursor: pointer;\n  font-size: 1.25rem;\n  margin: 0.5rem auto;\n  width: 15rem;\n  padding: 0.5rem;\n  text-align: center;\n  transition: $default-transition;\n  @include media(\"md\") {\n    margin: 0 0.5rem;\n  }\n}\n"
+   },
+   {
+    "name": "assets/components/_main-title.scss",
+    "lang": "scss",
+    "code": ".main-title {\n  color: white;\n  font-size: 3rem;\n  margin-bottom: 1rem;\n}\n"
+   }
+  ],
+  "note": "The lesson describes importing the partials without printing application.scss, so this result writes those @import lines. The lesson writes media('sm\u2019) with a curly closing quote, which Sass cannot compile, so this result runs a copy with a straight quote. The lesson puts the theme class on the body in words only, so this result adds it to index.html. The gothic font files of the lesson were not published with it, so this result uses URW Gothic in their place.",
+  "height": 640
+ }
+}

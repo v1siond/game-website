@@ -1,0 +1,206 @@
+{
+ "01": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/01/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation: move 2s alternate infinite;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "02": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/02/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move;\n    animation-duration: 2s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "03": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/03/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move, bounce;\n    animation-duration: 2s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "04": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/04/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move, bounce;\n    animation-duration: 2s`, 5s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": "The lesson writes \"animation-duration: 2s`, 5s;\" with a stray backtick, which makes the browser drop the line, so this result runs a copy without it.",
+  "height": 360
+ },
+ "05": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/05/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move, bounce;\n    animation-delay: 3s;\n    animation-duration: 2s`, 5s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": "The lesson writes \"animation-duration: 2s`, 5s;\" with a stray backtick, which makes the browser drop the line, so this result runs a copy without it.",
+  "height": 360
+ },
+ "06": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/06/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move, bounce;\n    animation-delay: -3s;\n    animation-duration: 2s`, 5s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": "The lesson writes \"animation-duration: 2s`, 5s;\" with a stray backtick, which makes the browser drop the line, so this result runs a copy without it.",
+  "height": 360
+ },
+ "07": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/07/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move;\n    animation-duration: 2s;\n    animation-direction: reverse;\n    animation-iteration-count: infinite;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "08": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/08/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n.blue-square {\n  animation-name: move;\n  animation-duration: 2s;\n  animation-direction: normal;\n  animation-fill-mode: forwards;\n  animation-iteration-count: 1;\n  background: lightblue;\n}\n\n.red-square {\n  animation: move 2s reverse 1;\n  animation-fill-mode: backwards;\n  background: red;\n  margin-top: 2rem;\n}\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "09": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/09/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move;\n    animation-duration: 2s;\n    animation-direction: normal;\n    animation-iteration-count: infinite;\n    animation-play-state: paused;\n    background: lightblue;\n  }\n\n.red-square {\n  animation: move 2s reverse 1;\n  animation-fill-mode: backwards;\n  background: red;\n  margin-top: 2rem;\n}\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "10": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/10/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move;\n    animation-duration: 2s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    animation-timing-function: linear;\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    animation-fill-mode: backwards;\n    animation-timing-function: ease-in;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "11": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/11/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move;\n    animation-duration: 2s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    animation-timing-function: steps(6, end);\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    animation-fill-mode: backwards;\n    animation-timing-function: ease-in;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": null,
+  "height": 360
+ },
+ "12": {
+  "src": "/blog/animation-sub-properties-and-their-effects/live/12/index.html",
+  "files": [
+   {
+    "name": "index.html",
+    "lang": "html",
+    "code": "  <!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/normalize.css\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"styles/animations.css\">\n  <title>Css Animation</title>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"blue-square\"></div>\n    <div class=\"red-square\"></div>\n  </div>\n</body>\n</html>\n"
+   },
+   {
+    "name": "styles/animations.css",
+    "lang": "css",
+    "code": "  .container {\n    padding: 5rem;\n    width: 30rem;\n  }\n\n  .blue-square,\n  .red-square {\n    height: 5rem;\n    width: 5rem;\n  }\n\n  .blue-square {\n    animation-name: move;\n    animation-duration: 2s;\n    animation-direction: alternate;\n    animation-iteration-count: infinite;\n    animation-timing-function: cubic-bezier(0.5, 0.2, 2.0, 0.4);\n    background: lightblue;\n  }\n\n  .red-square {\n    animation: move 2s alternate infinite;\n    animation-fill-mode: backwards;\n    animation-timing-function: ease-in;\n    background: red;\n    margin-top: 2rem;\n  }\n\n  @keyframes move {\n    from {\n      margin-left: 0;\n    }\n    to {\n      margin-left: 10rem;\n    }\n  }\n\n  @keyframes bounce {\n    0%, 20%, 40%, 60%, 80%, 100% {\n      transform: translateY(1rem) ;\n    }\n    10%, 30%, 50%, 70%, 90% {\n      transform: translateY(0rem);\n    }\n  }\n"
+   }
+  ],
+  "note": "cubic-bezier only takes x values from 0 to 1, so the browser drops this line and the square moves with the default ease.",
+  "height": 360
+ }
+}
