@@ -18,10 +18,10 @@ export const SITE_ORIGIN = new URL(SITE_URL)
 // Every page the site serves is open to crawlers, with large image previews.
 const INDEXED_ROBOTS: Metadata['robots'] = { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } }
 
-/** The pages built from the CV that crawlers are pointed at, by path: the worlds and the CV in every language. The
- *  plain home page and the lessons list their own (src/lib/plain/pages.ts). */
-export type IndexedPath = typeof INTERACTIVE_PATH | CVPath
-export const INDEXED_PATHS: readonly IndexedPath[] = [INTERACTIVE_PATH, ...locales.map((locale) => CV_PATHS[locale])]
+/** The pages built from the CV that crawlers are pointed at, by path: the home page, the worlds and the CV in every
+ *  language. The blog and the lessons list their own (src/lib/plain/pages.ts). */
+export type IndexedPath = '/' | typeof INTERACTIVE_PATH | CVPath
+export const INDEXED_PATHS: readonly IndexedPath[] = ['/', INTERACTIVE_PATH, ...locales.map((locale) => CV_PATHS[locale])]
 
 // The CV's language versions, named on each of them so search engines show the visitor's own; a
 // visitor whose language is none of them gets the English one.
@@ -79,17 +79,19 @@ export function siteTitle(cv: SeoFacts): string {
   return `${cv.fullName} | ${shortRole(cv.professionalSummary.headline)}`
 }
 
-// Each indexed page's own title; the worlds carry the plain page's name for them, every CV page the CV's.
-const pageTitle = (cv: SeoFacts, path: IndexedPath): string =>
-  path === INTERACTIVE_PATH ? `${headings.interactive} | ${cv.fullName}` : `${cv.labels.actions.cv} | ${cv.fullName}`
+// Each indexed page's own title and alternates: the home page carries the site title and names its markdown copy,
+// the worlds the plain page's name for them, every CV page the CV's title and its other languages.
+const HEAD_FOR: Record<'/' | typeof INTERACTIVE_PATH | 'cv', (cv: SeoFacts, path: IndexedPath) => { title: string; alternates: Metadata['alternates'] }> = {
+  '/': (cv) => ({ title: siteTitle(cv), alternates: { canonical: '/', types: { 'text/markdown': '/index.md' } } }),
+  [INTERACTIVE_PATH]: (cv) => ({ title: `${headings.interactive} | ${cv.fullName}`, alternates: { canonical: INTERACTIVE_PATH } }),
+  cv: (cv, path) => ({ title: `${cv.labels.actions.cv} | ${cv.fullName}`, alternates: { canonical: path, languages: CV_LANGUAGES } }),
+}
 
-// The worlds are English only; a CV page also names its other languages.
-const alternatesFor = (path: IndexedPath): Metadata['alternates'] =>
-  path === INTERACTIVE_PATH ? { canonical: path } : { canonical: path, languages: CV_LANGUAGES }
+const headOf = (cv: SeoFacts, path: IndexedPath) => (HEAD_FOR[path as '/'] ?? HEAD_FOR.cv)(cv, path)
 
 /** The head of one indexed page: title, description, canonical, Open Graph, Twitter and keywords. */
 export function pageMetadata(cv: SeoFacts, path: IndexedPath): Metadata {
-  const title = pageTitle(cv, path)
+  const { title, alternates } = headOf(cv, path)
   const description = siteDescription(cv)
   // A page's openGraph replaces the parent's whole, so the card the root image file provides is named here.
   const images = [{ ...PREVIEW_IMAGE, alt: siteTitle(cv) }]
@@ -103,7 +105,7 @@ export function pageMetadata(cv: SeoFacts, path: IndexedPath): Metadata {
     authors: [{ name: cv.fullName, url: SITE_URL }],
     creator: cv.fullName,
     publisher: cv.fullName,
-    alternates: alternatesFor(path),
+    alternates,
     robots: INDEXED_ROBOTS,
     openGraph: {
       type: 'profile',

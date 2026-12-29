@@ -92,8 +92,14 @@ describe('pageMetadata', () => {
     }
   })
 
-  it('points crawlers at the worlds and the CV in every language', () => {
-    expect(INDEXED_PATHS).toEqual(['/interactive', '/cv', '/es/cv', '/it/cv'])
+  it('points crawlers at the home page, the worlds and the CV in every language', () => {
+    expect(INDEXED_PATHS).toEqual(['/', '/interactive', '/cv', '/es/cv', '/it/cv'])
+  })
+
+  it('titles the home page with his name and role, and names its canonical and its markdown copy', () => {
+    const metadata = pageMetadata(cv, '/')
+    expect(metadata.title).toBe(siteTitle(cv))
+    expect(metadata.alternates).toEqual({ canonical: '/', types: { 'text/markdown': '/index.md' } })
   })
 
   it('names the 1200x630 preview card for open graph and twitter', () => {

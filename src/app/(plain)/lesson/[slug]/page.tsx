@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { LessonView } from '@/components/plain/LessonView'
-import { person } from '@/lib/plain/content'
+import { getAllCVData } from '@/lib/cv-data'
 import { renderLesson } from '@/lib/plain/lessonHtml'
 import { lessonJsonLd } from '@/lib/plain/jsonLd'
 import { lessonPath, lessons } from '@/lib/plain/lessons'
@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const lesson = lessons().find((entry) => entry.slug === slug)
   if (!lesson) return {}
-  const page = pageAt(lessonPath(slug))
+  const { fullName } = await getAllCVData('en')
+  const page = pageAt(lessonPath(slug), fullName)
   const images = [lesson.cover ? { url: lesson.cover, alt: lesson.title } : shareImage(lesson.title)]
   return {
     title: page.title,
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     openGraph: {
       type: 'article',
       url: page.path,
-      siteName: person.name,
+      siteName: fullName,
       title: page.title,
       description: page.description,
       publishedTime: lesson.originalDate,
@@ -41,11 +42,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function LessonPage({ params }: Params) {
-  const rendered = await renderLesson((await params).slug)
+  const [rendered, cv] = await Promise.all([renderLesson((await params).slug), getAllCVData('en')])
   if (!rendered) notFound()
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(lessonJsonLd(rendered.lesson)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(lessonJsonLd(rendered.lesson, cv.fullName)) }} />
       <LessonView {...rendered} />
     </>
   )

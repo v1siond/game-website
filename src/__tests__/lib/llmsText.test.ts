@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CV_CONTENT_FILES, cvDataFrom, type CVContentFiles } from '@/lib/cv/content'
 import { llmsText } from '@/lib/llmsText'
-import { person } from '@/lib/plain/content'
 import { lessons } from '@/lib/plain/lessons'
+import { siteDescription } from '@/lib/seo'
 
 // The real Decap files, so the text is checked against what the pages read.
 const files = Object.fromEntries(
@@ -14,10 +14,10 @@ const text = llmsText(cv, [])
 const lines = text.split('\n')
 
 describe('llmsText', () => {
-  it('opens with his name as the one H1 and the home page summary as a blockquote', () => {
+  it('opens with his name as the one H1 and the site summary as a blockquote', () => {
     expect(lines[0]).toBe(`# ${cv.fullName}`)
     expect(lines.filter((line) => line.startsWith('# '))).toHaveLength(1)
-    expect(text).toContain(`\n> ${person.headline}. ${person.tagline}\n`)
+    expect(text).toContain(`\n> ${siteDescription(cv)}\n`)
   })
 
   it('lists the home page and the blog, each with its markdown copy', () => {

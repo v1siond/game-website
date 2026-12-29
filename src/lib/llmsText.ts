@@ -1,25 +1,25 @@
 import { CV_PATHS, locales } from '@/i18n/config'
 import type { CVData } from './cv/content'
-import { absoluteUrl } from './seo'
+import { absoluteUrl, siteDescription, siteTitle } from './seo'
 import type { PostMeta } from './blog/post'
 import { postPath } from './blog/links'
-import { headings, interactive, openSource, person, profiles } from './plain/content'
-import { inline } from './plain/markdown'
+import { headings, interactive, type Inline } from './plain/content'
 import { pages, type Page } from './plain/pages'
 
-type LlmsFacts = Pick<CVData, 'services' | 'labels'>
+type LlmsFacts = Pick<CVData, 'fullName' | 'professionalSummary' | 'contact' | 'techStack' | 'services' | 'labels'>
 
-// /llms.txt in the llmstxt.org shape: one H1, a summary blockquote, then H2 sections of Markdown lists. The
-// summary, the pages and the lessons come from the plain home page's content; the CV, the services and the posts
-// from the Decap content, so an edit at /admin changes them too.
+// /llms.txt in the llmstxt.org shape: one H1, a summary blockquote, then H2 sections of Markdown lists, built from
+// the CV content so an edit at /admin changes it too: the home page and its markdown copy, the blog and every
+// lesson with theirs, the interactive version, the CV in every language, the services and the posts.
 
-const pageEntries = (list: Page[]): string[] =>
-  list.flatMap((page) => [
-    `- [${page.title}](${absoluteUrl(page.path)}): ${page.description}`,
-    `- [${page.title}, as markdown](${absoluteUrl(page.markdownPath)}): The same page in plain markdown.`,
-  ])
+const copyEntry = (title: string, path: string, markdownPath: string, description: string): string[] => [
+  `- [${title}](${absoluteUrl(path)}): ${description}`,
+  `- [${title}, as markdown](${absoluteUrl(markdownPath)}): The same page in plain markdown.`,
+]
 
-const interactiveEntry = (): string => `- [${headings.interactive}](${absoluteUrl(interactive.link.url)}): ${inline(interactive.sentence())}`
+const pageEntries = (list: Page[]): string[] => list.flatMap((page) => copyEntry(page.title, page.path, page.markdownPath, page.description))
+
+const plainText = (parts: Inline[]): string => parts.map((part) => (typeof part === 'string' ? part : part.label)).join('')
 
 const cvLinks = ({ labels }: LlmsFacts): string[] =>
   locales.map((locale) => `- [${labels.actions.cv} (${labels.languages[locale]})](${absoluteUrl(CV_PATHS[locale])})`)
@@ -32,22 +32,21 @@ const postSection = ({ labels }: LlmsFacts, posts: readonly PostMeta[]): string[
   return [`## ${labels.sections.posts}`, '', ...posts.map((post) => `- [${post.title}](${absoluteUrl(postPath(post.slug))}): ${post.description}`), '']
 }
 
-/** The text AI crawlers read at /llms.txt: who he is, the home page, the blog and every lesson with their markdown
- *  copies, the interactive version, his CV in each language, what he offers, the posts it is given, his profiles
- *  and his open source work. */
+/** The text AI crawlers read at /llms.txt. */
 export function llmsText(cv: LlmsFacts, posts: readonly PostMeta[]): string {
-  const all = pages()
+  const all = pages(cv.fullName)
   return [
-    `# ${person.name}`,
+    `# ${cv.fullName}`,
     '',
-    `> ${person.headline}. ${person.tagline}`,
+    `> ${siteDescription(cv)}`,
     '',
-    person.about.join(' '),
+    cv.professionalSummary.bio,
     '',
     '## Pages',
     '',
+    ...copyEntry(siteTitle(cv), '/', '/index.md', siteDescription(cv)),
     ...pageEntries(all.filter((page) => page.kind === 'page')),
-    interactiveEntry(),
+    `- [${headings.interactive}](${absoluteUrl(interactive.link.url)}): ${plainText(interactive.sentence())}`,
     '',
     `## ${headings.lessons}`,
     '',
@@ -62,13 +61,5 @@ export function llmsText(cv: LlmsFacts, posts: readonly PostMeta[]): string {
     ...serviceLines(cv),
     '',
     ...postSection(cv, posts),
-    '## Profiles',
-    '',
-    ...[profiles.linkedin, profiles.github].map((entry) => `- [${entry.label}](${entry.url})`),
-    '',
-    `## ${headings.openSource}`,
-    '',
-    ...openSource.map((sentence) => `- ${inline(sentence)}`),
-    '',
   ].join('\n')
 }
