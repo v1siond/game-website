@@ -320,6 +320,103 @@
         }
       },
       {
+        "id": "live-review",
+        "slug": "live-review",
+        "name": "Live Review",
+        "role": "Creator",
+        "tagline": "A panel that shows every coding agent session running on your machine",
+        "description": "Inside a session it lists each agent, the files each one changed and a diff for each file.",
+        "impact": "",
+        "details": [
+          "Watches the git repos you pick and compares each one to the branch you choose",
+          "Only reads the session transcripts and your local clones, and sends nothing anywhere",
+          "Installs from a VSIX file on its releases page"
+        ],
+        "techStack": [
+          "TypeScript",
+          "VS Code extension API",
+          "Git"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 11,
+        "links": {
+          "site": "https://github.com/v1siond/live-review",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
+        "id": "llmtml",
+        "slug": "llmtml",
+        "name": "LLMTML",
+        "role": "Creator",
+        "tagline": "A small language for writing a model's instructions as a program",
+        "description": "Its compiler turns a folder of programs into plain instruction files, with every name replaced by what it means, so an agent can follow them without knowing the language.",
+        "impact": "",
+        "details": [
+          "The reference compiler is written in Elixir, and the Python, Ruby and TypeScript compilers follow the same rules and pass the same cases",
+          "A program with a mistake stops the compiler with the file, the line and the reason",
+          "Syntax highlighting for VS Code"
+        ],
+        "techStack": [
+          "Elixir",
+          "Python",
+          "Ruby",
+          "TypeScript"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 12,
+        "links": {
+          "site": "https://github.com/v1siond/llmtml",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
+        "id": "agents-wall",
+        "slug": "agents-wall",
+        "name": "Agents Wall",
+        "role": "Creator",
+        "tagline": "A wall of cards that shows what every agent at work last wrote and looked at",
+        "description": "It runs on your own machine and shows one project at a time, each thread with the cards of its agents side by side.",
+        "impact": "",
+        "details": [
+          "Each card shows its agent's model, its last messages and the pictures and films it made or looked at",
+          "Each card shows the ticket of its thread, how far it is, and links to its roadmap and pull request",
+          "Runs on Node with nothing from npm, and only the machine it runs on can open it"
+        ],
+        "techStack": [
+          "JavaScript",
+          "Node.js",
+          "HTML"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 13,
+        "links": {
+          "site": "https://github.com/v1siond/agents-wall",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
         "id": "firestorm",
         "slug": "firestorm",
         "name": "Firestorm",
@@ -346,7 +443,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 11,
+        "position": 14,
         "links": {
           "site": "http://firestormforum.org",
           "app": "",
@@ -381,7 +478,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 12,
+        "position": 15,
         "links": {
           "site": "https://datepals.com",
           "app": "",
@@ -416,7 +513,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 13,
+        "position": 16,
         "links": {
           "site": "https://bcharitable.org",
           "app": "",
@@ -440,7 +537,7 @@
         "current": false,
         "featured": false,
         "highlight": false,
-        "position": 14,
+        "position": 17,
         "links": {
           "site": "https://truthsocial.com",
           "app": "",
@@ -475,7 +572,7 @@
         "current": true,
         "featured": true,
         "highlight": false,
-        "position": 15,
+        "position": 18,
         "links": {
           "site": "https://grctechme.com",
           "app": "",
@@ -510,7 +607,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 16,
+        "position": 19,
         "links": {
           "site": "https://sillabo.up.railway.app",
           "app": "",
@@ -841,6 +938,103 @@
         }
       },
       {
+        "id": "live-review",
+        "slug": "live-review",
+        "name": "Live Review",
+        "role": "Creador",
+        "tagline": "Un panel que muestra cada sesión de agentes de programación que corre en tu máquina",
+        "description": "Dentro de una sesión muestra cada agente, los archivos que cambió cada uno y un diff por archivo.",
+        "impact": "",
+        "details": [
+          "Sigue los repos de git que eliges y compara cada uno con la rama que escojas",
+          "Solo lee las transcripciones de las sesiones y tus clones locales, y no envía nada a ningún lado",
+          "Se instala desde un archivo VSIX de su página de releases"
+        ],
+        "techStack": [
+          "TypeScript",
+          "VS Code extension API",
+          "Git"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 11,
+        "links": {
+          "site": "https://github.com/v1siond/live-review",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
+        "id": "llmtml",
+        "slug": "llmtml",
+        "name": "LLMTML",
+        "role": "Creador",
+        "tagline": "Un lenguaje pequeño para escribir las instrucciones de un modelo como un programa",
+        "description": "Su compilador convierte una carpeta de programas en archivos de instrucciones simples, con cada nombre reemplazado por lo que significa, para que un agente los siga sin conocer el lenguaje.",
+        "impact": "",
+        "details": [
+          "El compilador de referencia está escrito en Elixir, y los compiladores en Python, Ruby y TypeScript siguen las mismas reglas y pasan los mismos casos",
+          "Un programa con un error detiene el compilador con el archivo, la línea y el motivo",
+          "Resaltado de sintaxis para VS Code"
+        ],
+        "techStack": [
+          "Elixir",
+          "Python",
+          "Ruby",
+          "TypeScript"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 12,
+        "links": {
+          "site": "https://github.com/v1siond/llmtml",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
+        "id": "agents-wall",
+        "slug": "agents-wall",
+        "name": "Agents Wall",
+        "role": "Creador",
+        "tagline": "Un muro de tarjetas que muestra lo último que escribió y miró cada agente en acción",
+        "description": "Corre en tu propia máquina y muestra un proyecto a la vez, cada hilo con las tarjetas de sus agentes lado a lado.",
+        "impact": "",
+        "details": [
+          "Cada tarjeta muestra el modelo de su agente, sus últimos mensajes y las imágenes y videos que hizo o miró",
+          "Cada tarjeta muestra el ticket de su hilo, cuánto avanzó y enlaces a su roadmap y a su pull request",
+          "Corre en Node sin nada de npm, y solo la máquina donde corre puede abrirlo"
+        ],
+        "techStack": [
+          "JavaScript",
+          "Node.js",
+          "HTML"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 13,
+        "links": {
+          "site": "https://github.com/v1siond/agents-wall",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
         "id": "firestorm",
         "slug": "firestorm",
         "name": "Firestorm",
@@ -867,7 +1061,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 11,
+        "position": 14,
         "links": {
           "site": "http://firestormforum.org",
           "app": "",
@@ -902,7 +1096,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 12,
+        "position": 15,
         "links": {
           "site": "https://datepals.com",
           "app": "",
@@ -937,7 +1131,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 13,
+        "position": 16,
         "links": {
           "site": "https://bcharitable.org",
           "app": "",
@@ -961,7 +1155,7 @@
         "current": false,
         "featured": false,
         "highlight": false,
-        "position": 14,
+        "position": 17,
         "links": {
           "site": "https://truthsocial.com",
           "app": "",
@@ -996,7 +1190,7 @@
         "current": true,
         "featured": true,
         "highlight": false,
-        "position": 15,
+        "position": 18,
         "links": {
           "site": "https://grctechme.com",
           "app": "",
@@ -1031,7 +1225,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 16,
+        "position": 19,
         "links": {
           "site": "https://sillabo.up.railway.app",
           "app": "",
@@ -1362,6 +1556,103 @@
         }
       },
       {
+        "id": "live-review",
+        "slug": "live-review",
+        "name": "Live Review",
+        "role": "Creatore",
+        "tagline": "Un pannello che mostra ogni sessione di agenti di programmazione attiva sulla tua macchina",
+        "description": "Dentro una sessione elenca ogni agente, i file che ognuno ha cambiato e un diff per ogni file.",
+        "impact": "",
+        "details": [
+          "Segue i repo git che scegli e confronta ognuno con il branch che indichi",
+          "Legge solo le trascrizioni delle sessioni e i tuoi cloni locali, e non invia nulla da nessuna parte",
+          "Si installa da un file VSIX della sua pagina delle release"
+        ],
+        "techStack": [
+          "TypeScript",
+          "VS Code extension API",
+          "Git"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 11,
+        "links": {
+          "site": "https://github.com/v1siond/live-review",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
+        "id": "llmtml",
+        "slug": "llmtml",
+        "name": "LLMTML",
+        "role": "Creatore",
+        "tagline": "Un piccolo linguaggio per scrivere le istruzioni di un modello come un programma",
+        "description": "Il suo compilatore trasforma una cartella di programmi in semplici file di istruzioni, con ogni nome sostituito da ciò che significa, così un agente li segue senza conoscere il linguaggio.",
+        "impact": "",
+        "details": [
+          "Il compilatore di riferimento è scritto in Elixir, e i compilatori in Python, Ruby e TypeScript seguono le stesse regole e superano gli stessi casi",
+          "Un programma con un errore ferma il compilatore con il file, la riga e il motivo",
+          "Evidenziazione della sintassi per VS Code"
+        ],
+        "techStack": [
+          "Elixir",
+          "Python",
+          "Ruby",
+          "TypeScript"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 12,
+        "links": {
+          "site": "https://github.com/v1siond/llmtml",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
+        "id": "agents-wall",
+        "slug": "agents-wall",
+        "name": "Agents Wall",
+        "role": "Creatore",
+        "tagline": "Un muro di schede che mostra cosa ha scritto e guardato per ultimo ogni agente al lavoro",
+        "description": "Gira sulla tua macchina e mostra un progetto alla volta, ogni thread con le schede dei suoi agenti una accanto all’altra.",
+        "impact": "",
+        "details": [
+          "Ogni scheda mostra il modello del suo agente, i suoi ultimi messaggi e le immagini e i video che ha creato o guardato",
+          "Ogni scheda mostra il ticket del suo thread, a che punto è e i link alla sua roadmap e alla sua pull request",
+          "Gira su Node senza nulla da npm, e solo la macchina su cui gira può aprirlo"
+        ],
+        "techStack": [
+          "JavaScript",
+          "Node.js",
+          "HTML"
+        ],
+        "status": "",
+        "startYear": 2026,
+        "endYear": null,
+        "current": true,
+        "featured": false,
+        "highlight": false,
+        "position": 13,
+        "links": {
+          "site": "https://github.com/v1siond/agents-wall",
+          "app": "",
+          "store": "",
+          "story": ""
+        }
+      },
+      {
         "id": "firestorm",
         "slug": "firestorm",
         "name": "Firestorm",
@@ -1388,7 +1679,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 11,
+        "position": 14,
         "links": {
           "site": "http://firestormforum.org",
           "app": "",
@@ -1423,7 +1714,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 12,
+        "position": 15,
         "links": {
           "site": "https://datepals.com",
           "app": "",
@@ -1458,7 +1749,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 13,
+        "position": 16,
         "links": {
           "site": "https://bcharitable.org",
           "app": "",
@@ -1482,7 +1773,7 @@
         "current": false,
         "featured": false,
         "highlight": false,
-        "position": 14,
+        "position": 17,
         "links": {
           "site": "https://truthsocial.com",
           "app": "",
@@ -1517,7 +1808,7 @@
         "current": true,
         "featured": true,
         "highlight": false,
-        "position": 15,
+        "position": 18,
         "links": {
           "site": "https://grctechme.com",
           "app": "",
@@ -1552,7 +1843,7 @@
         "current": true,
         "featured": false,
         "highlight": false,
-        "position": 16,
+        "position": 19,
         "links": {
           "site": "https://sillabo.up.railway.app",
           "app": "",
