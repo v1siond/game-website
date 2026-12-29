@@ -2,7 +2,6 @@ import type { NextConfig } from "next";
 import { ENGINE_URL } from "./src/lib/engineLink";
 import { securityHeaders } from "./src/lib/securityHeaders";
 import { cvPath, defaultLocale, locales } from "./src/i18n/config";
-import { worldLinkRedirects } from "./src/lib/worlds/worldLinks";
 import { lessonRoutesOnDisk } from "./src/lib/plain/lessonRoutes";
 
 // The lessons are served under /blog beside the posts; this throws, and stops the build, when a lesson and a post
@@ -18,7 +17,6 @@ const nextConfig: NextConfig = {
   },
   // Old shared engine links (the engine used to be framed here) go to nebulith with the rest of their path.
   // A language's bare address (/es, /it) has no page of its own (the site is English): it opens that language's CV.
-  // An old link to / that names a world or a profession goes on to the worlds at /interactive.
   async redirects() {
     const languageHomes = locales
       .filter((locale) => locale !== defaultLocale)
@@ -26,7 +24,6 @@ const nextConfig: NextConfig = {
     return [
       { source: "/personal-projects/game-engine/:path*", destination: `${ENGINE_URL}/:path*`, permanent: true },
       ...languageHomes,
-      ...worldLinkRedirects(),
       ...lessonRoutes.redirects,
     ];
   },

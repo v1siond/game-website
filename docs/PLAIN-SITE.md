@@ -34,8 +34,10 @@ wording goes into `content.ts` and nowhere else.
 
 ## Old links to the worlds
 
-Before, a link to `/` named a world with `?capture=<id>` and a profession with `?profession=<id>`. Both are sent
-on to `/interactive` with their query, by a temporary redirect (`src/lib/worlds/worldLinks.ts`). A world picked
+Before, a link to `/` named a world with `?capture=<id>` and a profession with `?profession=<id>`. The home page
+hands both on to `/interactive` with their query and hash, with an inline script that runs before the rest of the
+page is parsed (`WORLD_LINK_SCRIPT` in `src/lib/worlds/worldLinks.ts`). A redirect rule in `next.config.ts` can't do
+it: Netlify answers `/` from its cache whatever the query is, so the rule never sees these links. A world picked
 in the menu lives in localStorage and opens again at `/interactive`, while `/` stays the plain page. A section
 link such as `/#about` names a section of a world page and lands on the plain page.
 
@@ -56,7 +58,7 @@ of the site refuses to be framed; these files allow framing by the site itself a
 
 ## Tests
 
-- Jest, `src/__tests__/lib/plain/`: the old world links, the lesson routes and the slug clash, the home page's
+- Jest, `src/__tests__/lib/plain/`: the old world link script, the lesson routes and the slug clash, the home page's
   markdown sections, each lesson's copy against its source, the sitemap and the CV's way back. `llmsText.test.ts`
   and `securityHeaders.test.ts` cover llms.txt and the frame headers.
 - Playwright, `e2e/plain-home.spec.ts`, `e2e/interactive.spec.ts`, `e2e/blog-and-lessons.spec.ts`,

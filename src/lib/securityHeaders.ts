@@ -33,7 +33,8 @@ const UPGRADE: Directives = { 'upgrade-insecure-requests': [] }
  *  - default-src 'self': fonts (next/font serves them), the music in public/music, the manifest, the
  *    lessons' videos and the frames their step results run in (public/blog/<slug>/).
  *  - script-src 'self' 'unsafe-inline': the Next chunks and its inline flight scripts, the worlds page's
- *    world pending and world preload scripts, the plain pages' theme script, the JSON-LD; Netlify's badge script is served from the
+ *    world pending and world preload scripts, the plain pages' theme script and the home page's old
+ *    world link script, the JSON-LD; Netlify's badge script is served from the
  *    site's own origin.
  *  - style-src 'self' 'unsafe-inline': the CSS files, React style props and styled-jsx (the CV print
  *    styles), the badge's srcdoc frame.

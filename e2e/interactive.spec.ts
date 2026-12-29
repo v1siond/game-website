@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test'
 
 // The worlds moved from / to /interactive. An old link to / that names a world (?capture=<id>) or a profession
-// (?profession=<id>) still reaches it; ?profession= is also covered in profession-default.spec.ts.
+// (?profession=<id>) still reaches it: the home page hands it on, since Netlify answers / from its cache whatever the
+// query is. ?profession= is also covered in profession-default.spec.ts.
 
 test('/interactive opens the default world, which links the CV', async ({ page }) => {
   await page.goto('/interactive')
@@ -21,10 +22,10 @@ test('an old link to / that names a world opens that world at /interactive', asy
   await expect(page.getByRole('group', { name: 'Dark Fantasy', exact: true })).toBeVisible()
 })
 
-test('an old link to / that names a profession keeps it at /interactive', async ({ request }) => {
-  const response = await request.get('/?profession=drummer', { maxRedirects: 0 })
-  expect(response.status()).toBe(307)
-  expect(response.headers().location).toBe('/interactive?profession=drummer')
+test('an old link to / that names a profession keeps it at /interactive', async ({ page }) => {
+  await page.goto('/?profession=drummer#bands')
+  await expect(page).toHaveURL(/\/interactive\?profession=drummer#bands$/)
+  await expect(page.locator('[data-world-root]')).toBeAttached()
 })
 
 test('the worlds page names its own canonical', async ({ request }) => {

@@ -20,6 +20,7 @@ import { homeJsonLd } from '@/lib/plain/jsonLd'
 import { lessonLinks } from '@/lib/plain/lessons'
 import { pageAt, shareImage } from '@/lib/plain/pages'
 import { jsonLdHtml } from '@/lib/seo'
+import { WORLD_LINK_SCRIPT } from '@/lib/worlds/worldLinks'
 
 const home = pageAt('/')
 const images = [shareImage(homeMeta.title)]
@@ -73,10 +74,13 @@ function WorkRow({ project }: { project: Project }) {
 }
 
 // The home page: who he is, the projects, the experience, open source, the lessons, how to reach him, and the way
-// to the interactive worlds. Every word is in src/lib/plain/content.ts, which /index.md is built from too.
+// to the interactive worlds; an old link to / that names a world goes on to the worlds. Every word is in
+// src/lib/plain/content.ts, which /index.md is built from too.
 export default function Home() {
   return (
     <>
+      {/* First, so an old link to / naming a world leaves before the page below it is parsed. */}
+      <script dangerouslySetInnerHTML={{ __html: WORLD_LINK_SCRIPT }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(homeJsonLd()) }} />
       <RememberReturn path="/" />
 
